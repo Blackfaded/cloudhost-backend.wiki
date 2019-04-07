@@ -10,6 +10,9 @@ Backend
 * Login/Authentication
     * Gitlabs OAuth2
     * Passport (JWT)
+    * MongoDB
+    * Docs
+    * Portainer
 * Gitlab
 * Docker
     * Dockerfile for usercontainers
