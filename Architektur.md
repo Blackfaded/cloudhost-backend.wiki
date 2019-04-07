@@ -1,15 +1,28 @@
 Frontend
 
+* http requests
+
 Backend
 
-* Login
+* Setup
+    * Environment variables
+* Traefik (reverse Proxy)
+* Login/Authentication
+    * Gitlabs OAuth2
+    * Passport (JWT)
 * Gitlab
 * Docker
-    * Dockerfile
+    * Dockerfile for usercontainers
     * Images
+    * Netzwerke
 * Applikationen
 * Datenbank
+* Logs (winston)
 
 * Server startup
+
+* Local development requirements
+    * etc/hosts file
+    * variables
 
 
