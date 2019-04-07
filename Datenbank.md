@@ -1,4 +1,4 @@
-Die Datenbank hat folgenes Schema:
+Die Datenbank hat folgendes Schema:
 ![db.svg](uploads/571fb8495b2e34eb485e6cdd78049243/db.svg)
 
 Nutzer können mehrere Applikationen besitzen.  
