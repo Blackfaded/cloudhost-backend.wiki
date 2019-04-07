@@ -1,4 +1,4 @@
-Die API Schnittstelle ist unter [diesem Link](http://api.cloudhost/docs/) erreichbar.
+Die API Schnittstelle ist unter [diesem Link](http://api.cloudhost.hsrw.eu/docs/) erreichbar.
 Sie enthält die Spezifikation der Schnittstellen.
 
 Die Dokumentation wurde mit [swagger.io](https://swagger.io/) generiert.
