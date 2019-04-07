@@ -1,5 +1,5 @@
 Die Datenbank hat folgened Schema:
-![DB_UML.svg](uploads/2317bec7c345d20f10077fbff0b2c60c/DB_UML.svg)  
+![db.svg](uploads/571fb8495b2e34eb485e6cdd78049243/db.svg)
 
 Nutzer können mehrere Applikationen besitzen.
 Nutzer können mehrere Rollen haben - Rollen können mehreren Nutzern gehören (dargestellt durch den Table UserRoles).
