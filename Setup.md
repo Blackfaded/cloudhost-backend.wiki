@@ -22,7 +22,7 @@ Wie die Dienste gestartet werden wird weiter unten nach der Einrichtung aller Di
 
 ## Umgebungsvariablen
 
-In den [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) und [Cloudhost Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) Projekten liegen jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
+In den [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) und [Cloudhost Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) Projekten liegt jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
 Im root Verzeichnis muss eine `.env.development` Datei erstellt werden und der Inhalt der `.env.example` Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
 
 ### Beispiel Backend
