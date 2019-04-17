@@ -22,10 +22,10 @@ Wie die Dienste gestartet werden wird weiter unten nach der Einrichtung aller Di
 
 ## Umgebungsvariablen
 
-Im [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) Projekt liegt eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
+In den [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) und [Cloudhost Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) Projekten liegen jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
 Im root Verzeichnis muss eine `.env.development` Datei erstellt werden und der Inhalt der `.env.example` Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
 
-### Beispiel
+### Beispiel Backend
 ```bash
 ## DEVELOPMENT ENV FILE
 
@@ -51,13 +51,23 @@ FRONTEND=http://cloudhost.localhost
 BACKEND=http://192.168.16.4:3000 # Zur Ermittung der IP muss mit lokal mit 'docker inspect cloudhost-backend' die IP des Backend Containers ermittelt werden. In der Produktivumgebung ist dies nicht notwendig, da das Backend über das Internet erreichbar sein wird
 ```
 
+### Beispiel Frontend
+```bash
+## DEVELOPMENT ENV FILE
+
+# the backend url
+VUE_APP_BACKEND_URL=http://api.cloudhost.locahost
+
+VUE_APP_DOMAIN=http://cloudhost.localhost
+```
+
 # Produktivumgebung
 
 ## Umgebungsvariablen
 
 Auch hier muss eine neue Datei namens `.env.production` angelegt werden und der Inhalt der `.env.example` Datei in diese kopiert werden.
 
-### Beispiel
+### Beispiel Backend
 ```bash
 ## PRODUCTION ENV FILE
 
@@ -81,4 +91,14 @@ JWT_SECRET=secret
 
 FRONTEND=http://cloudhost.hsrw.eu
 BACKEND=http://api.cloudhost.hsrw.eu
+```
+
+### Beispiel Frontend
+```bash
+## DEVELOPMENT ENV FILE
+
+# the backend url
+VUE_APP_BACKEND_URL=http://api.cloudhost.hsrw.eu
+
+VUE_APP_DOMAIN=http://cloudhost.hsrw.eu
 ```
