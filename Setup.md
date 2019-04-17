@@ -48,7 +48,7 @@ JWT_SECRET=secret
 
 
 FRONTEND=http://cloudhost.localhost
-BACKEND=http://192.168.16.4:3000 # Zur Ermittung der IP muss mit lokal mit 'docker inspect cloudhost-backend' die IP des Backend Containers ermittelt werden. In der Produktivumgebung ist dies nicht notwendig, da das Backend über das Internet erreichbar sein wird
+BACKEND=http://192.168.16.4:3000 # Zur Ermittlung der IP muss lokal mit 'docker inspect cloudhost-backend' die IP des Backend Containers ermittelt werden. In der Produktivumgebung ist dies nicht notwendig, da das Backend über das Internet erreichbar sein wird
 ```
 
 ### Beispiel Frontend
