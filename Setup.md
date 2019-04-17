@@ -61,6 +61,26 @@ VUE_APP_BACKEND_URL=http://api.cloudhost.locahost
 VUE_APP_DOMAIN=http://cloudhost.localhost
 ```
 
+## Konfiguration des Hosts Files
+Damit der Dienst lokal erreichbar ist muss das Hostfile des System konfiguriert werden.  
+Dies hängt vom `.env` File ab. Damit der Browser das Cloudhost lokalisieren kann muss in diesem File die lokale Cloudhost Adresse auf die localhost IP gemappt werden.  
+
+Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc/hosts` und unter Unix Systemen unter `/etc/hosts`. Der Editor muss als Administrator ausgeführt werden, damit Schreibrechte vorhanden sind (Unter Unix System mit sudo, unter Windows mit Rechtsklick und als Administrator ausführen).
+
+### Beispiel der Hostsdatei mit oben beschriebenem `.env.development` File
+```bash
+# ... In der Datei stehen wahrscheinlich schon Einträge. Dann einfach folgendes hinten ran hängen
+127.0.0.1 cloudhost.localhost
+127.0.0.1 api.cloudhost.localhost
+```
+
+
+## Inbetriebnahme in der Entwicklungsumgebung
+
+Zum Inbetriebnehmen muss zunächst in das `cloudhost-docker` Projekt navigiert werden und der Befehl `docker-compose up` ausgeführt werden. Dies fährt den Reverse Proxy hoch.  
+Anschließend navigiert man zum `cloudhost-backend` Projekt und führt `npm run docker:dev` aus.  
+Danach navigiert man  man zum `cloudhost-front` Projekt und führt ebenfalls `npm run docker:dev` aus.
+
 # Produktivumgebung
 
 ## Umgebungsvariablen
