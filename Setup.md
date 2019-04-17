@@ -63,9 +63,9 @@ VUE_APP_DOMAIN=http://cloudhost.localhost
 
 ## Konfiguration des Hosts Files
 Damit der Dienst lokal erreichbar ist muss das Hostfile des System konfiguriert werden.  
-Dies hängt vom `.env` File ab. Damit der Browser das Cloudhost lokalisieren kann muss in diesem File die lokale Cloudhost Adresse auf die localhost IP gemappt werden.  
+Dies hängt vom `.env` File ab. Damit der Browser das Cloudhost lokalisieren kann muss in diesem File die lokale Cloudhost-Adresse auf die localhost IP gemappt werden.  
 
-Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc/hosts` und unter Unix Systemen unter `/etc/hosts`. Der Editor muss als Administrator ausgeführt werden, damit Schreibrechte vorhanden sind (Unter Unix System mit sudo, unter Windows mit Rechtsklick und als Administrator ausführen).
+Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc\hosts` und unter Unix Systemen unter `/etc/hosts`. Der Editor muss als Administrator ausgeführt werden, damit Schreibrechte vorhanden sind (Unter Unix System mit sudo, unter Windows mit Rechtsklick und als Administrator ausführen).
 
 ### Beispiel der Hostsdatei mit oben beschriebenem `.env.development` File
 ```bash
