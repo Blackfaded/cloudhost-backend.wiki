@@ -79,7 +79,7 @@ Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc\hosts`
 
 Zum Inbetriebnehmen muss zunächst in das `cloudhost-docker` Projekt navigiert werden und der Befehl `docker-compose up` ausgeführt werden. Dies fährt den Reverse Proxy hoch.  
 Anschließend navigiert man zum `cloudhost-backend` Projekt und führt `npm run docker:dev` aus.  
-Danach navigiert man  man zum `cloudhost-front` Projekt und führt ebenfalls `npm run docker:dev` aus.
+Danach navigiert man zum `cloudhost-front` Projekt und führt ebenfalls `npm run docker:dev` aus.
 
 # Produktivumgebung
 
