@@ -2,8 +2,9 @@
 
 ## Umgebungsvariablen
 
-Im [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) Projekt liegt eine .env.example Datei, die als Template für ein .env.development dient.  
-Im root Verzeichnis muss eine .env.development Datei erstellt werden und der Inhalt der .env.example Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
+Im [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) Projekt liegt eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
+Im root Verzeichnis muss eine `.env.development` Datei erstellt werden und der Inhalt der `.env.example` Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
+
 ### Beispiel
 ```bash
 ## DEVELOPMENT ENV FILE
@@ -11,9 +12,10 @@ Im root Verzeichnis muss eine .env.development Datei erstellt werden und der Inh
 # the gitlab instance domain WITH trailing slash
 GITLAB_DOMAIN=https://git.hsrw.eu/
 
-# the cloudhost app id
-GITLAB_APP_ID=12345 #
+# the cloudhost app id privided by gitlab
+GITLAB_APP_ID=12345 
 
+# the cloudhost app secret provided by gitlab
 GITLAB_APP_SECRET=secret
 
 # mysql data
@@ -27,4 +29,36 @@ JWT_SECRET=secret
 
 FRONTEND=http://cloudhost.localhost
 BACKEND=http://192.168.16.4:3000 # Zur Ermittung der IP muss mit lokal mit 'docker inspect cloudhost-backend' die IP des Backend Containers ermittelt werden. In der Produktivumgebung ist dies nicht notwendig, da das Backend über das Internet erreichbar sein wird
+```
+
+# Produktivumgebung
+
+## Umgebungsvariablen
+
+Auch hier muss eine neue Datei namens `.env.production` angelegt werden und der Inhalt der `.env.example` Datei in diese kopiert werden.
+
+### Beispiel
+```bash
+## PRODUCTION ENV FILE
+
+# the gitlab instance domain WITH trailing slash
+GITLAB_DOMAIN=https://git.hsrw.eu/
+
+# the cloudhost app id privided by gitlab
+GITLAB_APP_ID=12345 
+
+# the cloudhost app secret provided by gitlab
+GITLAB_APP_SECRET=secret
+
+# mysql data
+MYSQL_ROOT_PASSWORD=admin
+MYSQL_DATABASE=cloudhost
+MYSQL_USER=cloudhost
+MYSQL_PASSWORD=cloudhost
+
+JWT_SECRET=secret
+
+
+FRONTEND=http://cloudhost.hsrw.eu
+BACKEND=http://api.cloudhost.hsrw.eu
 ```
