@@ -53,6 +53,7 @@ Der Client speichert den JWT in einem Cookie und sendet diesen bei jedem Request
 
 [Passport](http://www.passportjs.org/) ist eine Middleware für Express, die die Authentifizierung des Nutzers übernimmt. Bei jedem Request, der eine Route aufrufen möchte, die geschützt ist wird die implementierte Passport JWT Strategie aufgerufen.
 
+`routes/api/v1/index.js` 
 ```js
 router.use('/auth', auth);
 
@@ -66,6 +67,7 @@ router.use('/docs', docs);
 ```
 
 Die Strategie sieht folgendermaßen aus:
+`config/passport.js` 
 ```js
 const passport = require('passport');
 const { Strategy: JwtStrategy } = require('passport-jwt');
@@ -93,11 +95,14 @@ module.exports = (app) => {
                                 // Suche den Nutzer mit der Email des JWTs in der Datenbank
 		      		const user = (await findUserByEmail(jwt_payload.email)).get({ plain: true });
 				user.userName = user.email.split('@')[0]; // eslint-disable-line
-                                // Wenn der Nutzer das Flag active hat wird das Nutzerobjekt während dieses Requests unter req.user verfügbar sein.
+                                /* Wenn der Nutzer das Flag active hat wird das Nutzerobjekt während dieses 
+                                 * Requests unter req.user verfügbar sein. */
 				if (user.active) {
 					return done(null, user);
 				}
-                                // Wenn der Nutzer nicht das Flag active besitzt wird dieser Request mit dem HTTP Statuscode 401 beendet (der zweite Parameter 'false' gibt an, dass die Anfrage nicht autorisiert ist)
+                                /* Wenn der Nutzer nicht das Flag active besitzt wird dieser Request mit dem
+                                 * HTTP Statuscode 401 beendet (der zweite Parameter 'false' gibt an, dass die 
+                                 * Anfrage nicht autorisiert ist) */
 				return done(null, false);
 			} catch (error) {
                                 // Bei einem Fehler wird ebenfalls eine 401 an den Client gesendet
@@ -107,10 +112,51 @@ module.exports = (app) => {
 	);
 };
 ```
+### Mongo DB
 
-    * Gitlabs OAuth2
-    * Passport (JWT)
-    * MongoDB
+Die Mongo Datenbank des Nutzers wird über ein Docker Netzwerk geschützt.  
+Da das Cloushost System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo-Datenbank und die Mongo-Express App befindet ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo-Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
+
+### Authentifizierung des Mongo-Express Services
+
+Der Mongo-Express Service befindet sich neben dem Nutzer-Netzwerk auch im Traefik Netzwerk, damit der Service nach außen erreichbar ist. Daher muss dieser Service über eine Authentifizierung verfügen um ungewollten Zigriff auf die Mongo Datenbank zu verhindern.  
+Damit nicht jeder Nutzer auf jede Datenbank über Mongo-Express zugreifen kann wird die Authentifizierung dieses Services über Traefik vorgenommen. Dies hat den Vorteil, dass der Nutzer sich nicht erneut für die Mongo Datenbank neue Credentials anlegen muss. MongoDB bietet nämlich nicht die Möglichkeit sich gegen LDAP oder über OAuth zu authentifizieren.  
+Wenn ein Nutzer auf seine Mongo-Express Instanz über [https://cloudhost.hsrw.eu/mongo/username](https://cloudhost.hsrw.eu/mongo/username) zugreifen möchte unterbricht Traefik den Request und möchte diesen gegen einen Endpunkt in der Cloudhost API authentifizieren.  
+Dies wird über folgende Labels konfiguriert:
+```js
+'traefik.enable': 'true',
+'traefik.backend': '/mongo/john.doe',
+'traefik.docker.network': 'traefik',
+'traefik.frontend.rule': 'Host:cloudhost.hsrw.eu;PathPrefix:/mongo/john.doe', // Mongo-Express Service ist erreichbar unter cloudhost.hsrw.eu/mongo/username,
+'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress', // Service wird nur erreicht, wenn dieser Endpunkt einen HTTP Statuscode mit 2xx zurück gibt. Ansonsten wird Traefik den Request abbrechen und eine 401 an den Client zurücksenden
+'traefik.port': '8081'
+```
+
+Das Backend handelt folgendermaßen mit der Authentifizierungsanfrage:
+```js
+// passport liest den Nutzer aus dem Cookie (siehe Passport)
+router.get('/mongoexpress', passport.authenticate('jwt', { session: false }), (req, res) => {
+	try {
+                // Nutzername des Clients der anfragt
+		const user = req.user.userName;
+                /* Nutzername des angefragenten Nutzers. Die URL, die angefragt wurde wird von Traefik in den 
+                 * x-forwarded-uri Header geschrieben, z.B.: cloudhost.hsrw.eu/mongo/john.doe
+                 * in der Variablen accessedUser steht nun 'john.doe' */
+		const accessedUser = req.headers['x-forwarded-uri'].split('/')[2];
+                // Wenn die Nutzernamen übereinstimmen wird ein HTTP Statuscode 200 gesendet.
+		if (user === accessedUser) {
+			return res.status(200).send();
+		}
+                /* Bei Nichtübereinstimmung wird eine 401 gesendet und Traefik leitet diesen weiter an den Client, 
+                 * der nun keinen Zugriff auf den Mongo-Express Service bekommt */
+		return res.boom.unauthorized();
+	} catch (error) {
+                // Tritt ein Fehler auf wird der Request ebenfalls nicht weiter ausgeführt
+		return res.boom.unauthorized();
+	}
+});
+```
+
     * Docs
     * Portainer
 * Gitlab
