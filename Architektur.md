@@ -39,7 +39,10 @@ Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.do
 ```
 
 
-* Login/Authentication
+##Login/Authentication
+
+![Copy_of_Login.svg](uploads/dbf9e56cee6b33c281be41e849adfa33/Copy_of_Login.svg)
+### OAuth2
     * Gitlabs OAuth2
     * Passport (JWT)
     * MongoDB
