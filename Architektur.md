@@ -229,7 +229,17 @@ Das Front- und Backend des Cloudhost-Systems, Portainer und Traefik selber sind 
 
 ### Netzwerke
 
-![Cloudhost_Network__1_.svg](uploads/dfafc733e4121b4b480367ea75c28822/Cloudhost_Network__1_.svg)
+Docker Netzwerke ermöglichen eine Einschränkung der Kommunikation zwischen Containern auf einem Hostsystem.
+Damit die Nutzerapps nicht auf die Cloudhost Datenbank, oder Nutzer auf die Datenbanken anderer Nutzer zugreifen können, sind diese kritischen Services jeweils nur dem Netzwerk zugewiesen, welches auch Zugriff darauf braucht.
+
+Die MySQL Datenbank des Cloudhost Systems ist im Netzwerk `app`. In diesem Netz befindet sich lediglich die Cloudhost Datenbank und das Cloudhost Backend.  
+Jeder Nutzer bekommt ein eigenes Netz zugewiesen, in dem er ebenfalls nur seine eigene Datenbank erreichen kann.  
+
+Alle Container, die über das Internet erreichbar sein sollen müssen dem `traefik` Netzwerk zugewiesen werden um die Auflösung der URLs durch Traefik zu ermöglichen.
+
+![Cloudhost_Network__4_.svg](uploads/60ea25d384b4b0a47de7a8207348037a/Cloudhost_Network__4_.svg)
+
+
 
 ### User Dockerfile
 
