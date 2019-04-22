@@ -17,19 +17,17 @@ Die URLs werden von Traefik aufgelöst und an die jeweiligen Dienste weitergelei
 ![traefik-architecture.svg](uploads/902c70c46cd72c38c25ba59f6eea8c71/traefik-architecture.svg) 
 
 
-# Backend
-
-## Setup
+# Setup
 Siehe [Setup](https://git.hsrw.eu/cloudhost/cloudhost-backend/wikis/Setup)
 
-## Traefik (reverse Proxy)
+# Traefik (reverse Proxy)
 
 Traefik ist ein reverse Proxy, der dynamisch zur Laufzeit konfiguriert werden kann.
 Seine Aufgabe im Cloudhost System ist es, die verschiedenen Services zu verwalten und Nutzercontainer öffentlich verfügbar zu machen.  
 
 Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.docker.com/engine/reference/builder/#label), die die Metadaten des Containers darstellen, aus dem Internet verfügbar machen. 
 
-### Beispiel
+## Beispiel
 ```yaml
    - 'traefik.enable=true' # Der Container wird von Traefik erkannt und seine Labels werden verarbeitet
    - 'traefik.backend=cloudhost-API' # Name des Services im Traefik UI
@@ -39,17 +37,18 @@ Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.do
 ```
 
 
-##Login/Authentication
+# Login/Authentication
 
-### Login Flow:
+## Login Flow:
 
 ![Copy_of_Login.svg](uploads/dbf9e56cee6b33c281be41e849adfa33/Copy_of_Login.svg)
+
 Der Login des Systems ist entkoppelt und kann gegen jede Gitlab-Instanz vorgenommen werden, sofern sie in der entsprechenden Umgebungsvariable festgelegt ist.  
 Der Client sendet seine Anmeldedaten an das Backend, diese werden dann mit dem OAuth2 `passwort_grant` Typ an die Gitlab Instanz gesendet und gegen ebendiesen Server authentifiziert. Sofern die Anmeldedaten korrekt sind bekommt das Backend einen Access-Token als Antwort zurück. Mit diesem werden die Nutzerdaten von Gitlab geholt und mitsamt Access-Token in der Datenbank gespeichert sofern der Nutzer noch nicht im Cloudhost-System erfasst ist. Ist der Nutzer erfasst werden die Daten aktualisiert.  
 Anschließend generiert das Backend einen JWT, der die Email-Adresse des Nutzers beinhaltet und sendet diesen an den Client.  
 Der Client speichert den JWT in einem Cookie und sendet diesen bei jedem Request an die Cloudhost Services mit.
 
-### Passport
+## Passport
 
 [Passport](http://www.passportjs.org/) ist eine Middleware für Express, die die Authentifizierung des Nutzers übernimmt. Bei jedem Request, der eine Route aufrufen möchte, die geschützt ist wird die implementierte Passport JWT Strategie aufgerufen.
 
@@ -112,10 +111,10 @@ module.exports = (app) => {
 	);
 };
 ```
-### Mongo DB
+## Mongo DB
 
 Die Mongo Datenbank des Nutzers wird über ein Docker Netzwerk geschützt.  
-Da das Cloushost System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo-Datenbank und die Mongo-Express App befindet ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo-Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
+Da das Cloudhost System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo-Datenbank und die Mongo-Express App befindet ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo-Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
 
 ### Authentifizierung des Mongo-Express Services
 
@@ -157,7 +156,7 @@ router.get('/mongoexpress', passport.authenticate('jwt', { session: false }), (r
 });
 ```
 
-### Dokumentation
+## Dokumentation
 
 Die Dokumentation ist nicht frei zugänglich und kann nur von Administratoren im Cloudhost System eingesehen werden.
 
@@ -188,7 +187,7 @@ async function isAdmin(req, res, next) {
 ```
 
 
-### Portainer
+## Portainer
 Portainer ist ebenfalls nicht frei zugänglich und nur für Cloudhost Administratoren nutzbar. Dies ist sehr wichtig, da über diesen Service alle dockerspezifischen Einstellungen vorgenommen werden können. Der Service wird im Backend über die Schnittstelle /auth/portainer authentifiziert.
 
 `cloudhost-docker/docker-compose.yml` 
@@ -211,25 +210,43 @@ router.get('/portainer', passport.authenticate('jwt', { session: false }), isAdm
 
 
 
-* Gitlab
-* Docker
-    * Dockerfile for usercontainers
-    * Images
-    * Netzwerke
+## Gitlab
+
+Das Cloudhost System setzt eine externe Gitlab Instanz vorraus. Diese dient zur Authentifizierung des Nutzers und zum Hosten der Nutzer Repositories. Die Applikationen, die im Cloudhost gehostet werden können müssen alle in einem Gitlab Repository liegen, da das System sich die Applikationen von dort holt und anschließend baut.
+
+## Docker
+
+Docker nimmt einen Großen Anteil im Cloudhost System ein.  
+Für jede Nutzerapplikation wird ein Dockercontainer erstellt und nach außen über Traefik verfügbar gemacht.  
+Die Mongo Datenbank und der Mongo-Express Service des Nutzers sind ebenfalls in Dockercontainern gehostet.  
+Dies hat den Vorteil, dass Nutzernetzwerke erstellt, Applikationen gecached und eine einheitliche Umgebung geschaffen werden können.
+Das Front- und Backend des Cloudhost-Systems, Portainer und Traefik selber sind ebenfalls in Dockercontainern bereitgestellt um einheitlich auf verschiedenen Systemen deployed werden zu können.
+
+### Zusammenspiel der Compose-Files des Cloudhosts
+
+
+### Images
+
+### Netzwerke
+
+![Cloudhost_Network.svg](uploads/34457671f5b9f562fdcc2643f2c845eb/Cloudhost_Network.svg)
+
+### User Dockerfile
+
+## Datenbank (MySQL)
+
 * Applikationen
-* Datenbank
-* Logs (winston)
+
+### Logs
+
+* (Winston)
 
 
-Frontend
-
-* http requests
 
 
 * Server startup
 
-* Local development requirements
-    * etc/hosts file
-    * variables
 
+# Frontend
 
+* http requests
