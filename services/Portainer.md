@@ -1,7 +1,7 @@
 # Portainer
 
 Portainer ist ein Tool um Docker zu verwalten.  
-Es bietet eine visuelle Übersicht über alle laufen Docker-Container und Images.
+Es bietet eine visuelle Übersicht über alle laufenden Docker-Container und Images.
 
 
 ![image](uploads/a9d2c9185099a25522c85ad99cffcb4b/image.png)
