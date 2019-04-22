@@ -5,7 +5,7 @@
 ![Copy_of_Login.svg](uploads/dbf9e56cee6b33c281be41e849adfa33/Copy_of_Login.svg)
 
 Der Login des Systems ist entkoppelt und kann gegen jede Gitlab-Instanz vorgenommen werden, sofern sie in der entsprechenden Umgebungsvariable festgelegt ist.  
-Der Client sendet seine Anmeldedaten an das Backend, diese werden dann mit dem OAuth2 `passwort_grant` Typ an die Gitlab Instanz gesendet und gegen ebendiesen Server authentifiziert. Sofern die Anmeldedaten korrekt sind bekommt das Backend einen Access-Token als Antwort zurück. Mit diesem werden die Nutzerdaten von Gitlab geholt und mitsamt Access-Token in der Datenbank gespeichert sofern der Nutzer noch nicht im Cloudhost-System erfasst ist. Ist der Nutzer erfasst werden die Daten aktualisiert.  
+Der Client sendet seine Anmeldedaten an das Backend, diese werden dann mit dem OAuth2 `passwort_grant` Typ an die Gitlab-Instanz gesendet und gegen ebendiesen Server authentifiziert. Sofern die Anmeldedaten korrekt sind bekommt das Backend einen Access-Token als Antwort zurück. Mit diesem werden die Nutzerdaten von Gitlab geholt und mitsamt Access-Token in der Datenbank gespeichert, sofern der Nutzer noch nicht im Cloudhost-System erfasst ist. Ist der Nutzer erfasst werden die Daten aktualisiert.  
 Anschließend generiert das Backend einen JWT, der die Email-Adresse des Nutzers beinhaltet und sendet diesen an den Client.  
 Der Client speichert den JWT in einem Cookie und sendet diesen bei jedem Request an die Cloudhost Services mit.
 
@@ -74,21 +74,21 @@ module.exports = (app) => {
 ```
 ## Mongo DB
 
-Die Mongo Datenbank des Nutzers wird über ein Docker Netzwerk geschützt.  
-Da das Cloudhost System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo-Datenbank und die Mongo-Express App befindet ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo-Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
+Die Mongo Datenbank des Nutzers wird über ein Docker-Netzwerk geschützt.  
+Da das Cloudhost-System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo Datenbank und die Mongo Express App befindet, ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
 
-### Authentifizierung des Mongo-Express Services
+### Authentifizierung des Mongo Express Services
 
-Der Mongo-Express Service befindet sich neben dem Nutzer-Netzwerk auch im Traefik Netzwerk, damit der Service nach außen erreichbar ist. Daher muss dieser Service über eine Authentifizierung verfügen um ungewollten Zigriff auf die Mongo Datenbank zu verhindern.  
-Damit nicht jeder Nutzer auf jede Datenbank über Mongo-Express zugreifen kann wird die Authentifizierung dieses Services über Traefik vorgenommen. Dies hat den Vorteil, dass der Nutzer sich nicht erneut für die Mongo Datenbank neue Credentials anlegen muss. MongoDB bietet nämlich nicht die Möglichkeit sich gegen LDAP oder über OAuth zu authentifizieren.  
-Wenn ein Nutzer auf seine Mongo-Express Instanz über [https://cloudhost.hsrw.eu/mongo/username](https://cloudhost.hsrw.eu/mongo/username) zugreifen möchte unterbricht Traefik den Request und möchte diesen gegen einen Endpunkt in der Cloudhost API authentifizieren.  
+Der Mongo Express Service befindet sich neben dem Nutzer-Netzwerk auch im Traefik-Netzwerk, damit der Service nach außen erreichbar ist. Daher muss dieser Service über eine Authentifizierung verfügen um ungewollten Zugriff auf die Mongo Datenbank zu verhindern.  
+Damit nicht jeder Nutzer auf jede Datenbank über Mongo Express zugreifen kann wird die Authentifizierung dieses Services über Traefik vorgenommen. Dies hat den Vorteil, dass der Nutzer sich nicht erneut für die Mongo Datenbank neue Credentials anlegen muss. MongoDB bietet nämlich nicht die Möglichkeit sich gegen LDAP oder über OAuth zu authentifizieren.  
+Wenn ein Nutzer auf seine Mongo Express Instanz über [https://cloudhost.hsrw.eu/mongo/username](https://cloudhost.hsrw.eu/mongo/username) zugreifen möchte unterbricht Traefik den Request und möchte diesen gegen einen Endpunkt in der Cloudhost API authentifizieren.  
 Dies wird über folgende Labels konfiguriert:
 ```js
 'traefik.enable': 'true',
 'traefik.backend': '/mongo/john.doe',
 'traefik.docker.network': 'traefik',
 'traefik.frontend.rule': 'Host:cloudhost.hsrw.eu;PathPrefix:/mongo/john.doe', // Mongo-Express Service ist erreichbar unter cloudhost.hsrw.eu/mongo/username,
-'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress', // Service wird nur erreicht, wenn dieser Endpunkt einen HTTP Statuscode mit 2xx zurück gibt. Ansonsten wird Traefik den Request abbrechen und eine 401 an den Client zurücksenden
+'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress', // Service wird nur erreicht, wenn dieser Endpunkt einen HTTP Statuscode mit 2xx zurück gibt. Ansonsten wird Traefik den Request abbrechen und eine 401 an den Client zurücksenden.
 'traefik.port': '8081'
 ```
 
