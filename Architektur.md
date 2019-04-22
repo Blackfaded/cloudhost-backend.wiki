@@ -160,7 +160,32 @@ router.get('/mongoexpress', passport.authenticate('jwt', { session: false }), (r
 ### Dokumentation
 
 Die Dokumentation ist nicht frei zugänglich und kann nur von Administratoren im Cloudhost System eingesehen werden.
-Auch hier wird unterbricht Traefik den Request und authentifiziert diesen gegen das Cloudhost-Backend:
+
+`cloudhost-backend/routes/api/v1/docs.js`
+```js
+// Swagger Docs sind über api.cloudhost.hsrw.eu/docs/api verfügbar
+router.use('/api', isAdmin, swaggerUi.serve, swaggerUi.setup(specs));
+
+// Controller Docs sind über api.cloudhost.hsrw.eu/docs/controller verfügbar
+router.use('/controller', isAdmin, express.static(path.join(__dirname, '../../../docs')));
+```
+
+`cloudhost-backend/middlewares/roles.js`
+```js
+async function isAdmin(req, res, next) {
+	try {
+                /* Sofern das Nutzerobjekt die Rolle 'admin' hat wird der Request weitergeleitet, 
+                 * ansonsten wird eine 403 gesendet */
+		if (req.user.roles.some((role) => role.name === 'admin')) {
+			next();
+		} else {
+			res.boom.forbidden("You don't have the required role");
+		}
+	} catch (error) {
+		res.boom.badImplementation();
+	}
+}
+```
 
 
 ### Portainer
@@ -183,24 +208,9 @@ router.get('/portainer', passport.authenticate('jwt', { session: false }), isAdm
 	}
 });
 ```
-`cloudhost-backend/middlewares/roles.js`
-```js
-async function isAdmin(req, res, next) {
-	try {
-                /* Sofern das Nutzerobjekt die Rolle 'admin' hat wird der Request weitergeleitet, 
-                 * ansonsten wird eine 403 gesendet */
-		if (req.user.roles.some((role) => role.name === 'admin')) {
-			next();
-		} else {
-			res.boom.forbidden("You don't have the required role");
-		}
-	} catch (error) {
-		res.boom.badImplementation();
-	}
-}
-```
 
-    * Portainer
+
+
 * Gitlab
 * Docker
     * Dockerfile for usercontainers
