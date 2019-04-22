@@ -229,7 +229,7 @@ Das Front- und Backend des Cloudhost-Systems, Portainer und Traefik selber sind 
 
 ### Netzwerke
 
-![Cloudhost_Network.svg](uploads/34457671f5b9f562fdcc2643f2c845eb/Cloudhost_Network.svg)
+![Cloudhost_Network__1_.svg](uploads/dfafc733e4121b4b480367ea75c28822/Cloudhost_Network__1_.svg)
 
 ### User Dockerfile
 
