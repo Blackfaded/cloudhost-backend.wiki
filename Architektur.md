@@ -157,7 +157,49 @@ router.get('/mongoexpress', passport.authenticate('jwt', { session: false }), (r
 });
 ```
 
-    * Docs
+### Dokumentation
+
+Die Dokumentation ist nicht frei zugänglich und kann nur von Administratoren im Cloudhost System eingesehen werden.
+Auch hier wird unterbricht Traefik den Request und authentifiziert diesen gegen das Cloudhost-Backend:
+
+
+### Portainer
+Portainer ist ebenfalls nicht frei zugänglich und nur für Cloudhost Administratoren nutzbar. Dies ist sehr wichtig, da über diesen Service alle dockerspezifischen Einstellungen vorgenommen werden können. Der Service wird im Backend über die Schnittstelle /auth/portainer authentifiziert.
+
+`cloudhost-docker/docker-compose.yml` 
+```yaml
+- 'traefik.frontend.rule=Host:cloudhost.hsrw.eu;PathPrefixStrip:/portainer'
+- 'traefik.frontend.auth.forward.address=http://api.cloudhost.hsrw.eu/auth/portainer'
+```
+
+`cloudhost-backend/routes/api/v1/index.js`
+```js
+// Zuerst wird über passport.authenticate der Nutzer authentifiziert und über die Middleware 'isAdmin' geprüft, ob dieser Berechtigt ist auf die Portainer Instanz zuzugreifen.
+router.get('/portainer', passport.authenticate('jwt', { session: false }), isAdmin, (req, res) => {
+	try {
+		return res.status(200).send();
+	} catch (error) {
+		return res.boom.unauthorized();
+	}
+});
+```
+`cloudhost-backend/middlewares/roles.js`
+```js
+async function isAdmin(req, res, next) {
+	try {
+                /* Sofern das Nutzerobjekt die Rolle 'admin' hat wird der Request weitergeleitet, 
+                 * ansonsten wird eine 403 gesendet */
+		if (req.user.roles.some((role) => role.name === 'admin')) {
+			next();
+		} else {
+			res.boom.forbidden("You don't have the required role");
+		}
+	} catch (error) {
+		res.boom.badImplementation();
+	}
+}
+```
+
     * Portainer
 * Gitlab
 * Docker
