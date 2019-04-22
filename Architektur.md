@@ -22,9 +22,7 @@ Die URLs werden von Traefik aufgelöst und an die jeweiligen Dienste weitergelei
 
 
 
-Frontend
 
-* http requests
 
 Backend
 
@@ -46,6 +44,10 @@ Backend
 * Datenbank
 * Logs (winston)
 
+
+Frontend
+
+* http requests
 * Server startup
 
 * Local development requirements
