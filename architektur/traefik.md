@@ -1,7 +1,7 @@
 # Traefik (reverse Proxy)
 
 Traefik ist ein reverse Proxy, der dynamisch zur Laufzeit konfiguriert werden kann.
-Seine Aufgabe im Cloudhost System ist es, die verschiedenen Services zu verwalten und Nutzercontainer öffentlich verfügbar zu machen.  
+Seine Aufgabe im Cloudhost-System ist es, die verschiedenen Services zu verwalten und Nutzercontainer öffentlich verfügbar zu machen.  
 
 Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.docker.com/engine/reference/builder/#label), die die Metadaten des Containers darstellen, aus dem Internet verfügbar machen. 
 
