@@ -4,8 +4,8 @@
 ## Vorraussetzungen
 
 Um das Cloudhost in Betrieb zu nehmen müssen folgende Tools installiert sein:
-* [Docker und Docker-compose](https://www.docker.com/)
-* [Node.js und npm](https://nodejs.org/en/url)
+* [Docker v18+ und Docker-compose v1.23+](https://www.docker.com/)
+* [Node.js 10+ und npm 6.4.1+](https://nodejs.org/en/url)
 * [Git](https://git-scm.com/)
 
 ## Struktur
