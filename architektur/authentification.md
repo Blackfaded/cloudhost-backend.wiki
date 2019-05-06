@@ -75,20 +75,22 @@ module.exports = (app) => {
 ## Mongo DB
 
 Die Mongo Datenbank des Nutzers wird über ein Docker-Netzwerk geschützt.  
-Da das Cloudhost-System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo Datenbank und die Mongo Express App befindet, ist diese von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo Express Service haben Zugriff auf die Mongo Datenbank des Nutzers
+Da das Cloudhost-System für jeden Nutzer ein eigenes Netzwerk anlegt und sich in diesem nur seine Applikationen, seine Mongo-Datenbank und die Mongo-Express-Instanz befindet, ist die Mongo-Datenbank von äußeren Anfragen nicht erreichbar. Nur die Nutzerapplikationen und der Mongo Express Service haben Zugriff auf die Mongo Datenbank des Nutzers.
 
-### Authentifizierung des Mongo Express Services
+### Authentifizierung des Mongo-Express-Services
 
-Der Mongo Express Service befindet sich neben dem Nutzer-Netzwerk auch im Traefik-Netzwerk, damit der Service nach außen erreichbar ist. Daher muss dieser Service über eine Authentifizierung verfügen um ungewollten Zugriff auf die Mongo Datenbank zu verhindern.  
+Der Mongo-Express-Service befindet sich neben dem Nutzer-Netzwerk auch im Traefik-Netzwerk, damit der Service nach außen erreichbar ist. Daher muss dieser Service über eine Authentifizierung verfügen um ungewollten Zugriff auf die Mongo-Datenbank zu verhindern.  
 Damit nicht jeder Nutzer auf jede Datenbank über Mongo Express zugreifen kann wird die Authentifizierung dieses Services über Traefik vorgenommen. Dies hat den Vorteil, dass der Nutzer sich nicht erneut für die Mongo Datenbank neue Credentials anlegen muss. MongoDB bietet nämlich nicht die Möglichkeit sich gegen LDAP oder über OAuth zu authentifizieren.  
-Wenn ein Nutzer auf seine Mongo Express Instanz über [https://cloudhost.hsrw.eu/mongo/username](https://cloudhost.hsrw.eu/mongo/username) zugreifen möchte unterbricht Traefik den Request und möchte diesen gegen einen Endpunkt in der Cloudhost API authentifizieren.  
+Wenn ein Nutzer auf seine Mongo Express Instanz über [https://cloudhost.hsrw.eu/mongo/username](https://cloudhost.hsrw.eu/mongo/username) zugreifen möchte unterbricht Traefik den Request und möchte diesen gegen einen Endpunkt `cloudhost.hsrw.eu/api/auth/mongoexpress` in der Cloudhost-API authentifizieren.  
+Ser Service wird nur erreicht, wenn dieser Endpunkt einen HTTP Statuscode mit 2xx zurück gibt. Ansonsten wird Traefik den Request abbrechen und eine 401 an den Client zurücksenden.  
+
 Dies wird über folgende Labels konfiguriert:
 ```js
 'traefik.enable': 'true',
 'traefik.backend': '/mongo/john.doe',
 'traefik.docker.network': 'traefik',
 'traefik.frontend.rule': 'Host:cloudhost.hsrw.eu;PathPrefix:/mongo/john.doe', // Mongo-Express Service ist erreichbar unter cloudhost.hsrw.eu/mongo/username,
-'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress', // Service wird nur erreicht, wenn dieser Endpunkt einen HTTP Statuscode mit 2xx zurück gibt. Ansonsten wird Traefik den Request abbrechen und eine 401 an den Client zurücksenden.
+'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress',
 'traefik.port': '8081'
 ```
 
@@ -119,7 +121,7 @@ router.get('/mongoexpress', passport.authenticate('jwt', { session: false }), (r
 
 ## Dokumentation
 
-Die Dokumentation ist nicht frei zugänglich und kann nur von Administratoren im Cloudhost System eingesehen werden.
+Die API- sowie Controller-Dokumentation ist nicht frei zugänglich und kann nur von Administratoren im Cloudhost-System eingesehen werden. Diese wird durch eine Express Middleware geschützt. Siehe `cloudhost-backend/middlewares/roles.js` in der `isAdmin` Funktion.
 
 `cloudhost-backend/routes/api/v1/docs.js`
 ```js
