@@ -12,8 +12,8 @@ Um das Cloudhost in Betrieb zu nehmen müssen folgende Tools installiert sein:
 
 Das Cloudhost-System ist in drei Komponenten unterteilt
 * [Reverse Proxy (Traefik)](https://git.hsrw.eu/cloudhost/cloudhost-docker)
-* [Frontend](https://git.hsrw.eu/cloudhost/cloudhost-backend)
-* [Backend ](https://git.hsrw.eu/cloudhost/cloudhost-frontend)
+* [Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend)
+* [Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend)
 
 
 Zum Inbetriebnehmen des Cloudhosts müssen die Komponenten separat gestartet werden.  
