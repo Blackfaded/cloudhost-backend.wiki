@@ -1,5 +1,7 @@
 # Login/Authentication
 
+Um sich im Cloudhost-System anmelden zu können ist zwingend ein Account unter [git.hsrw.eu](https://git.hsrw.eu) benötigt. Das System Authentifiziert sich gegen ebendiese Gitlab Instanz.  
+
 ## Login Flow:
 
 ![Copy_of_Login.svg](uploads/dbf9e56cee6b33c281be41e849adfa33/Copy_of_Login.svg)
