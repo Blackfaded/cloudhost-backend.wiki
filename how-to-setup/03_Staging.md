@@ -57,7 +57,7 @@ JWT_SECRET=secret
 # FRONTEND URL
 FRONTEND=http://cloudhost.hsrw.eu
 # BACKEND URL
-BACKEND=http://api.cloudhost.hsrw.eu
+BACKEND=http://cloudhost.hsrw.eu/api
 ```
 
 ### Beispiel Frontend
