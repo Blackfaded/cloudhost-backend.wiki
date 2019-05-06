@@ -113,11 +113,22 @@ die Adresse für den Production Server lautet `cloudhost.hsrw.eu`.
 Das Passwort muss bei Herrn Prof. Richter erfragt werden.
 
 ## Konfiguration des Hosts Files
-Damit der Dienst lokal erreichbar ist muss das Hostfile des System konfiguriert werden.  
-Dies hängt vom `.env` File ab. Damit der Browser das Cloudhost lokalisieren kann muss in diesem File die lokale Cloudhost-Adresse auf die localhost IP gemappt werden.  
+Damit der Server die Subdomains von `hsrw.org` auflösen kann muss das Hostfile des System konfiguriert werden.   
 
-Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc\hosts` und unter Unix Systemen unter `/etc/hosts`. Der Editor muss als Administrator ausgeführt werden, damit Schreibrechte vorhanden sind (Unter Unix System mit sudo, unter Windows mit Rechtsklick und als Administrator ausführen).
-Anschließend müssen die Repositories gepullt werden.
+Dieses befindet sich auf dem System unter `/etc/hosts`.
+Mit `sudo nano /etc/hosts` kann die Datei bearbeitet und folgende Einträge ergänz werden, sofern diese nicht vorhanden sind:
+```
+# Staging Server
+10.2.16.53 git.hsrw.eu
+10.2.16.58 staging.cloudhost.hsrw.eu
+
+# Production Server
+10.2.16.53 git.hsrw.eu
+xxx.xxx.xxx.xxx cloudhost.hsrw.eu
+```
+
+
+Anschließend ist der Git Dienst auf dem Server erreichbar und es müssen die Repositories gepullt werden.
 ```bash
 cd ~
 mkdir cloudhost
@@ -128,7 +139,7 @@ git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
 
 
 ## Umgebungsvariablen
-
+In den Projekten Frontend 
 Auch hier muss eine neue Datei namens `.env.production` oder `.env.staging` angelegt werden und der Inhalt der `.env.example` Datei in diese kopiert werden.
 
 ### Beispiel Backend
