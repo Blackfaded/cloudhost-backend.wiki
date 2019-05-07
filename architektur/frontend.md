@@ -46,13 +46,10 @@ Ein Beispiel dafür ist der Check, ob ein Nutzer eine bestimmte Rolle besitzt:
 Im Mittelpunkt einer Vue-Anwendung steht der Store. Der Store ist ein globaler Container, der den `state` der Applikation verwaltet. Der Store unterscheidet sich in zwei Punkten von einem normalen Javascript-Objekt:
 
 * Die Daten im Store sind `reactive`, das heißt, wenn sich der `state` des Stores ändert werden alle Vue-Komponenten neu gerendert, die Daten aus dieser Änderung beziehen.
-Die Applikation verfügt über einen Store (Vuex), der der View getter-Methoden für den State zur Verfügung stellt. Die View kann diese Daten dann abbilden. Desweiteren implementiert ein Store nach der Flux-Archirektur Actions und Mutations. Actions können von der Anwendung ausgelöst werden und asynchrone Aufgaben erledigen, wie z.B. das holen von allen Nutzerprojekten vom Backend. Nachdem in diesem Beispiel alle Projekte geholt wurden kann der State des Stores über eine Mutation in den State geschrieben werden. Mutations dürfen keine asynchronen Aufgaben erledigen, sollen idealerweise sogar nur die von der Action erhaltenen Daten in den State schreiben.
+
+* Desweiteren implementiert ein Store nach der Flux-Archirektur `Actions` und `Mutations`. Actions können von der Anwendung ausgelöst werden und asynchrone Aufgaben erledigen, wie z.B. das holen von allen Nutzerprojekten vom Backend. Nachdem in diesem Beispiel alle Projekte geholt wurden kann der State des Stores über eine Mutation in den State geschrieben werden. Mutations dürfen keine asynchronen Aufgaben erledigen, sollen idealerweise sogar nur die von der Action erhaltenen Daten in den State schreiben. Dies stellt sicher, dass jede Änderung erfasst wird und die Komponenten neu gerendert werden können.
 
 
-
-* 
-
-You cannot directly mutate the store's state. The only way to change a store's state is by explicitly committing mutations. This ensures every state change leaves a track-able record, and enables tooling that helps us better understand our applications.
 
 # Axios
 
