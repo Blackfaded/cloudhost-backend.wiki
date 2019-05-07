@@ -1,5 +1,43 @@
 # Vue.js
 
+## NGINX
+
+Das Frontend wird in der Staging- und Produktivumgebung über einen NGINX-Server statisch ausgeliefert.
+In der Developmentumgebung wird es durch einen Express-Server mit Hot-Module-Replacement, also Live-Reload ausgeliefert.
+`cloudhost-frontend/nginx/staging/nginx.conf`
+```
+server {
+  listen 80;
+  location / {
+    root /usr/share/nginx/html;
+    index index.html index.htm;
+    try_files $uri $uri/ /index.html =404;
+  }
+  location /socket.io/ {
+    proxy_pass              http://staging.cloudhost.hsrw.eu/api;
+    proxy_redirect off;
+    proxy_http_version      1.1;
+    proxy_set_header        Upgrade                 $http_upgrade;
+    proxy_set_header        Connection              "upgrade";
+    proxy_set_header        Host                    $host;
+    proxy_set_header        X-Real-IP               $remote_addr;
+    proxy_set_header        X-Forwarded-For         $proxy_add_x_forwarded_for;
+  }
+}
+```
+
+In der NGINX Konfiguration sieht man, dass alle Dateien im ordner /user/share/nginx/html statisch ausgeliefert werden. Diese werden beim Bauen des Dockerimages in diesen Ordner kopiert:
+
+```bash
+# ...
+FROM nginx:latest as prod
+COPY --from=build /usr/app/frontend/dist /usr/share/nginx/html
+COPY ./nginx/staging/nginx.conf /etc/nginx/conf.d/default.conf
+# ...
+```
+
+Desweiteren werden die Request von Socket.io an das Backend weitergeleitet. (Socket.io kann nur auf eine Domain ohne Pfad verbinden, z.B. cloudhost.hsrw.eu. Der Request soll aber an das Backend unter cloudhost.hsrw.eu/api geleitet werden)
+
 ## Generelles
 
 Für das Frontend wird Vue.js verwendet.  
