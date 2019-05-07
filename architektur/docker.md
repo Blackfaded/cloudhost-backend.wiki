@@ -1,4 +1,4 @@
-## Docker
+# Docker
 
 Docker nimmt einen großen Anteil im Cloudhost-System ein.  
 Für jede Nutzerapplikation wird ein Dockercontainer erstellt und nach außen über Traefik verfügbar gemacht.  
@@ -7,12 +7,7 @@ Dies hat den Vorteil, dass Nutzernetzwerke erstellt, Applikationen gecached und 
 Das Front- und Backend des Cloudhost-Systems, Portainer und Traefik selber sind ebenfalls in Dockercontainern bereitgestellt um einheitlich auf verschiedenen Systemen deployed werden zu können.
 
 
-### Zusammenspiel der Compose-Files des Cloudhosts
-
-
-### Images
-
-### Netzwerke
+## Netzwerke
 
 Docker Netzwerke ermöglichen eine Einschränkung der Kommunikation zwischen Containern auf einem Hostsystem.
 Damit die Nutzerapps nicht auf die Cloudhost Datenbank, oder Nutzer auf die Datenbanken anderer Nutzer zugreifen können, sind diese kritischen Services jeweils nur dem Netzwerk zugewiesen, welches auch Zugriff darauf braucht.
@@ -26,10 +21,12 @@ Alle Container, die über das Internet erreichbar sein sollen müssen dem `traef
 
 
 
-### User Dockerfile
+## Nutzerimages und -container
 
-Die Dockerfiles, aus denen die Nutzercontainer erstellt werden, werden dynamisch erzeugt.
+Die Dockerfiles, aus denen die Nutzerimages und Nutzercontainer erstellt werden, werden dynamisch erzeugt.
 Ein Controller im Backend erzeugt dieses Dockerfile (siehe Controller Dokumentation) dynamisch.
+Nachdem ein Image und ein Container erstellt wurden wird das temporäre Dockerfile wieder vom System gelöscht.  
+Nachzulesen in `routes/api/v1/application` unter `post:/appName`
 
 `cloudhost-backend/controllers/docker/dockerfile.js`
 ```js
