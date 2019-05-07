@@ -2,6 +2,17 @@
 
 Das Backend aus einem Node.js Server mit dem Express Framework. Es stellt eine API bereit auf die vom Frontend aus zugegriﬀen werden kann. Die API wird über Routen bereitgestellt, welche auf serverseitige Controller zugreifen um logische Operationen auszulagern und repetetiven Code auszuschließen.  
 
+### Routen
+
+Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation)
+
+![routes](uploads/9c36cce5407d8cda5ad31c6ffe431814/routes.png)
+
+
+### Controller
+
+Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation)
+
 ![controller](uploads/e50e269c2aa99813586ae5eb107144b1/controller.png)
 
 ### Sockets
