@@ -1,9 +1,9 @@
 # Services
 
 Das Cloudhost System besteht aus drei Docker-Services und einem zusätzlichen externen Service (Gitlab), der vom System entkoppelt gehostet werden kann.  
-* Traefik (reverse Proxy)
-* NGINX (liefert statisches Frontend aus)
-* Express Server (API)
+* [Traefik (reverse Proxy)](architektur/traefik)
+* [NGINX (liefert statisches Frontend aus)](architektur/nginx)
+* [Express Server (API)](architektur/express)
 
 
 Bei Aufruf von [https://cloudhost.hsrw.eu](https://cloudhost.hsrw.eu) liefert NGINX das Frontend aus.  
