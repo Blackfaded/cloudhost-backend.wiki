@@ -14,5 +14,10 @@ Das Backend kommuniziert mit dem [HSRW Gitlab-Server](https://git.hsrw.eu) um de
 
 
 
-Die URLs der Nutzerapplikationen, sowie die des Cloudhosts selber werden von Traefik aufgelöst und an die jeweiligen Dienste weitergeleitet.
+Die URLs der Nutzerapplikationen, sowie die des Cloudhosts selber werden von Traefik aufgelöst und an die jeweiligen Dienste weitergeleitet.  
+
 Siehe [Traefik](architektur/traefik)
+
+## Gitlab
+
+Das Cloudhost System setzt eine externe Gitlab Instanz vorraus. Diese dient zur Authentifizierung des Nutzers und zum Hosten der Nutzer Repositories. Die Applikationen, die im Cloudhost gehostet werden können müssen alle in einem Gitlab Repository liegen, da das System sich die Applikationen von dort holt und anschließend baut.
