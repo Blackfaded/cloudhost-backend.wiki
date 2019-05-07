@@ -2,7 +2,7 @@
 
 Das Cloudhost System besteht aus vier Docker-Services und einem zusätzlichen externen Service (Gitlab), der vom System entkoppelt gehostet werden kann.  
 * [Traefik (reverse Proxy)](architektur/traefik)
-* [NGINX (liefert statisches Frontend aus)](architektur/nginx)
+* [NGINX (liefert statisches Frontend aus)](architektur/frontend)
 * [Express Server (API)](architektur/express)
 * [Portainer](architektur/portainer)
 
