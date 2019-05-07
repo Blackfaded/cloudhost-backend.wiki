@@ -45,7 +45,7 @@ Für das Frontend wird Vue.js verwendet.
 Vue.js ist ein schlankes Framework für sogegannte SPAs um clientseitige Nutzerinterfaces zu erstellen.  
 Es verfügt wie React.js und Angular über Two-Way-Databinding, einen clientseitigen Router und einen Store für das Statemanagement der Anwendung (Vuex), der nach der FLUX Architektur imlementiert ist.  
 Zudem besitzt Vue.js über eine hervorragende Dokumentation und eine aktive Community, was für das Weiterführen des Projektes durch andere Entwickler sehr von Vorteil ist.  
-Desweitern ist die Größe von Vue.js um mehr als das zehnfache kleiner als Angular2(+)4. Dies ist vorallem für die mobile Nutzung der Anwendung von Vorteil. Trotz seiner geringen Größe bietet es alle Funktionen, die für die Entwicklung einer modernen SPA notwendig sind.  
+Desweitern ist die Größe von Vue.js um mehr als das zehnfache kleiner als Angular2(+). Dies ist vorallem für die mobile Nutzung der Anwendung von Vorteil. Trotz seiner geringen Größe bietet es alle Funktionen, die für die Entwicklung einer modernen SPA notwendig sind.  
 
 Eine weitere Besonderheit von Vue.js sind die sogenannten Single-FileComponents, von nunan SFCs. Die in Vue.js genutzten Komponenten werden als einzelne Datei geschrieben, die ein `<template>`, `<script>` und `<style>` Tag beinhalten. Dies ermöglicht z.B. scoped CSS um das geschriebene CSS nur für diese Komponente zu verwenden - ein Vorteil, der Klassenkonﬂikte in der Andwendung eliminiert.  
 Auch dient es der Übersicht, da sich alle zur Komponente gehörenden Eigenschaften an einem Ort beﬁnden.  
