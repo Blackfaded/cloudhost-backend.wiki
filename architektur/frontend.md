@@ -3,7 +3,8 @@
 ## NGINX
 
 Das Frontend wird in der Staging- und Produktivumgebung über einen NGINX-Server statisch ausgeliefert.
-In der Developmentumgebung wird es durch einen Express-Server mit Hot-Module-Replacement, also Live-Reload ausgeliefert.
+In der Developmentumgebung wird es durch einen Express-Server mit Hot-Module-Replacement, also Live-Reload ausgeliefert.  
+
 `cloudhost-frontend/nginx/staging/nginx.conf`
 ```
 server {
