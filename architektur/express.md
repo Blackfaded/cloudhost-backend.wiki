@@ -4,14 +4,14 @@ Das Backend aus einem Node.js Server mit dem Express Framework. Es stellt eine A
 
 ### Routen
 
-Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation)
+Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation#api)
 
 ![routes](uploads/9c36cce5407d8cda5ad31c6ffe431814/routes.png)
 
 
 ### Controller
 
-Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation)
+Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation#controller)
 
 ![controller](uploads/e50e269c2aa99813586ae5eb107144b1/controller.png)
 
