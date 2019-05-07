@@ -2,8 +2,7 @@
 
 ## Generelles
 
-Vue ist wie Angular und React ein Frontend-Framework(SPA), das zum Erstellen von Nutzer-Interfaces verwendet werden kann.  
-Es bietet die nötigen Tools um ein Projekt strukturiert und wartbar zu halten.
+Für das Frontend wird Vue.js verwendet. Vue.js ist ein schlankes Framework für sogegannte SPAs um clientseitige Nutzerinterfaces zu erstellen. Es verfügt wie React.js und Angular über Two-Way-Databinding, einen clientseitigen Router und einen Store für das Statemanagement der Anwendung (Vuex), der nach der FLUX Architektur imlementiert ist. Zudem besitzt Vue.js über eine hervorragende Dokumentation und eine aktive Community, was für das Weiterführen des Projektes durch andere Entwickler sehr von Vorteil ist. Zudem ist die Größe von Vue.js um mehr als das zehnfache kleiner als Angular2(+)4. Dies ist vorallem für die mobile Nutzung der Anwendung von Vorteil. Trotz seiner geringen Größe bietet es alle Funktionen, die für die Entwicklung einer modernen SPA notwendig sind. Eine weitere Besonderheit von Vue.js sind die sogenannten Single-FileComponents, von nunan SFCs. Die in Vue.js genutzten Komponenten werden als einzelne Datei geschrieben, die ein <template>, <script> und <style> Tag beinhalten. Dies ermöglicht z.B. scoped CSS um das geschriebene CSS nur für diese Komponente zu verwenden - ein Vorteil, der Klassenkonﬂikte in der Andwendung eliminiert. Auch dient es der Übersicht, da sich alle zur Komponente gehörenden Eigenschaften an einem Ort beﬁnden. Der Module Bundler Webpack compiliert diese SFCs mithilfe des `vue-loaders` zu Javascript Dateien, die an den Client ausgeliefert werden um so auch alte Browser zu unterstützen. Durch Webpack lässt sich auch SCSS in den Vue Komponenten nutzen, da es ebenfalls durch einen Webpackloader zu CSS kompiliert wird. Das Frontend wird beim Build Prozess mit Webpack minimiert und anschließend über einen NGINX Server an den Client ausgeliefert.
 
 
 ## Views und Components
@@ -24,14 +23,36 @@ Die Dateien in Components Order sind die einzelnen UI Elemente, die an jeder Ste
 
 ## Router
 
+Der Vue-Router übernimmt die Aufgabe des lokalen routings der Anwendung. Da es sich bei der Anwendung um eine Single-Page-Application handelt gibt es diese Routen nur virtuell auf dem Client.  
+In der Router-Konfiguration werden die jeweiligen Routen festgelegt und die jeweilige `view`-Komponente dieser Route zugewiesen. Diese `view`-Komponente kann ebenfalls beliebig viele Subkomponenten enthalten.
+
+![Router](uploads/557194ee6e007f4178394bdac90bacce/Router.png)
+
+Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. *Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert* um unbefugten einen Informationen zu geben.
+
+![Router2](uploads/d2597f2a294a2fb005f983062309bb12/Router2.png) 
+
 
 ## Mixins
 
-## Directives
+Mixins sind Funktionen, die im Frontend in mehreren Komponenten verwendet werden können. Diese werden in sogenannten Mixins geschrieben und bei Bedarf einer Vue-Komponente eingespeist um redundanten Code zu vermeiden.  
+Ein Beispiel dafür ist der Check, ob ein Nutzer eine bestimmte Rolle besitzt:
+
+![Mixin](uploads/7eb8a25f9554cec4da6fe305d2321a77/Mixin.png)
+
 
 ## Vuex(Store)
 
+Im Mittelpunkt einer Vue-Anwendung steht der Store. Der Store ist ein globaler Container, der den `state` der Applikation verwaltet. Der Store unterscheidet sich in zwei Punkten von einem normalen Javascript-Objekt:
 
+* Die Daten im Store sind `reactive`, das heißt, wenn sich der `state` des Stores ändert werden alle Vue-Komponenten neu gerendert, die Daten aus dieser Änderung beziehen.
+Die Applikation verfügt über einen Store (Vuex), der der View getter-Methoden für den State zur Verfügung stellt. Die View kann diese Daten dann abbilden. Desweiteren implementiert ein Store nach der Flux-Archirektur Actions und Mutations. Actions können von der Anwendung ausgelöst werden und asynchrone Aufgaben erledigen, wie z.B. das holen von allen Nutzerprojekten vom Backend. Nachdem in diesem Beispiel alle Projekte geholt wurden kann der State des Stores über eine Mutation in den State geschrieben werden. Mutations dürfen keine asynchronen Aufgaben erledigen, sollen idealerweise sogar nur die von der Action erhaltenen Daten in den State schreiben.
+
+
+
+* 
+
+You cannot directly mutate the store's state. The only way to change a store's state is by explicitly committing mutations. This ensures every state change leaves a track-able record, and enables tooling that helps us better understand our applications.
 
 # Axios
 
