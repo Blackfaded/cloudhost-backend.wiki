@@ -46,7 +46,7 @@ BACKEND=http://192.168.16.4:3000 # Zur Ermittlung der IP muss lokal mit 'docker 
 ## DEVELOPMENT ENV FILE
 
 # the backend url
-VUE_APP_BACKEND_URL=http://api.cloudhost.locahost
+VUE_APP_BACKEND_URL=http://cloudhost.locahost/api
 
 VUE_APP_DOMAIN=http://cloudhost.localhost
 ```
@@ -68,7 +68,7 @@ Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc\hosts`
 ```bash
 # ... In der Datei stehen wahrscheinlich schon Einträge. Dann einfach folgendes hinten ran hängen
 127.0.0.1 cloudhost.localhost
-127.0.0.1 api.cloudhost.localhost
+127.0.0.1 cloudhost.localhost/api
 ```
 
 
@@ -80,78 +80,3 @@ Danach navigiert man zum `cloudhost-front` Projekt und führt ebenfalls `npm run
 
 
 Das Frontend ist nun unter `cloudhost.localhost` und das Backend unter `cloudhost.localhost/api` verfügbar
-
-
-# Produktiv- und Staging-Umgebung
-
-## SSH
-Über ssh muss man sich zunächst mit dem jeweiligen Server verbinden.  
-Die Adresse für den Staging Server lautet `staging.cloudhost.hsrw.eu`,
-die Adresse für den Production Server lautet `cloudhost.hsrw.eu`.  
-Das Passwort muss bei Herrn Prof. Richter erfragt werden.
-
-## Konfiguration des Hosts Files
-Damit der Server die Subdomains von `hsrw.org` auflösen kann muss das Hostfile des System konfiguriert werden.   
-
-Dieses befindet sich auf dem System unter `/etc/hosts`.
-Mit `sudo nano /etc/hosts` kann die Datei bearbeitet und folgende Einträge ergänz werden, sofern diese nicht vorhanden sind:
-```
-# Staging Server
-10.2.16.53 git.hsrw.eu
-10.2.16.58 staging.cloudhost.hsrw.eu
-
-# Production Server
-10.2.16.53 git.hsrw.eu
-xxx.xxx.xxx.xxx cloudhost.hsrw.eu
-```
-
-
-Anschließend ist der Git Dienst auf dem Server erreichbar und es müssen die Repositories gepullt werden.
-```bash
-cd ~
-mkdir cloudhost
-git clone https://git.hsrw.eu/cloudhost/cloudhost-docker.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-backend.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
-```
-
-
-## Umgebungsvariablen
-In den Projekten Frontend 
-Auch hier muss eine neue Datei namens `.env.production` oder `.env.staging` angelegt werden und der Inhalt der `.env.example` Datei in diese kopiert werden.
-
-### Beispiel Backend
-```bash
-## PRODUCTION ENV FILE
-
-# the gitlab instance domain WITH trailing slash
-GITLAB_DOMAIN=https://git.hsrw.eu/
-
-# the cloudhost app id privided by gitlab
-GITLAB_APP_ID=12345 
-
-# the cloudhost app secret provided by gitlab
-GITLAB_APP_SECRET=secret
-
-# mysql data
-MYSQL_ROOT_PASSWORD=admin
-MYSQL_DATABASE=cloudhost
-MYSQL_USER=cloudhost
-MYSQL_PASSWORD=cloudhost
-
-JWT_SECRET=secret
-
-
-FRONTEND=http://cloudhost.hsrw.eu
-BACKEND=http://api.cloudhost.hsrw.eu
-```
-
-### Beispiel Frontend
-```bash
-## DEVELOPMENT ENV FILE
-
-# the backend url
-VUE_APP_BACKEND_URL=http://api.cloudhost.hsrw.eu
-
-VUE_APP_DOMAIN=http://cloudhost.hsrw.eu
-```
