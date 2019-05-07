@@ -20,7 +20,7 @@ Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.do
    - 'traefik.port=3000' # Interner Port des Containers. Traefik leitet die öffentliche Adresse auf diesen Port im Container weiter
 ```
 
-### Nutzercontainer
+### Mongo-Express-Container des Nutzers
 
 ```js
 labels: {
@@ -36,4 +36,15 @@ labels: {
 	    'http://cloudhost-backend_backend_1/api/auth/mongoexpress',
 	'traefik.port': '8081'
 }
+```
+
+### Nutercontainer Dockerfile
+```bash
+    LABEL traefik.enable=true
+    LABEL traefik.backend="${mountPath}"
+    LABEL traefik.docker.network="traefik"
+    # host beinhaltet die baseURL cloudhost.hsrw.eu, der mountPath beinhaltet z.B. /username/appname
+    # Traefik macht den Container dann unter cloudhost.hsrw.eu/username/appname verfügbar
+    LABEL traefik.frontend.rule="Host:${host};PathPrefixStrip:/${mountPath}"
+    LABEL traefik.port="8080"
 ```
