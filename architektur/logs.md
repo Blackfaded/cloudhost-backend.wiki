@@ -6,12 +6,58 @@ Während der Entwicklung werden Logs zudem in die Console geloggt um einfach nac
 
 Die Error-Logs werden auf dem Staging server in der Datei `~/cloudhost/cloudhost-backend/logs/app-errors.logs` gespeichert, die Info-Logs in der Datei `~/cloudhost/cloudhost-backend/logs/app.logs`.
 
-![winstonapp](uploads/effe9f5c0a6b39e96ac6c161b5b99c76/winstonapp.png)
+```js
+function configFileTransport(filename, level) {
+	return new transports.File({
+		level,
+		filename: `${appRoot}/logs/${filename}.log`,
+		handleExceptions: true,
+		json: true,
+		maxsize: 5242880, // 5MB
+		maxFiles: 5,
+		colorize: false
+	});
+}
+
+/**
+ * @returns {object} Winstron console transporter
+ */
+function configConsoleTransport() {
+	return new transports.Console({
+		level: 'debug',
+		format: combine(
+			timestamp(),
+			colorize(),
+			printf((info) => {
+				const { timestamp, level, message, ...extra } = info; // eslint-disable-line
+				const ts = timestamp.slice(0, 19).replace('T', ' ');
+				return `${ts} [${level}]: ${message}`;
+			})
+		)
+	});
+}
+```
 
 Desweiteren gibt es einen Winston Transporter, der die HTTP-Logs ebenfalls in eine Datei speichert. So ist nachvollziehbar welche Route mit welcher HTTP-Requestmethode wann angefragt wurde.
 Die HTTP-Logs befinden sich in der Datei `~/cloudhost/cloudhost-backend/logs/http.log` 
 
-![winstonhttp](uploads/0b3f84988cddd0257cf71e3368790790/winstonhttp.png)
+```js
+const httpTransports = [configFileTransport('http', 'info')];
+if (process.env.NODE_ENV === 'development') {
+	httpTransports.push(configConsoleTransport());
+}
+
+/**
+ * @returns {object} Winstron logger
+ */
+const httpLogger = expressWinston.logger({
+	transports: httpTransports,
+	format: combine(json()),
+	meta: true,
+	expressFormat: true,
+	colorize: false
+});
+```
 
 Der Logger muss zunächst in ein Modul eingebunden werden und kann anschließend folgendermaßen aufgerufen werden:
 
