@@ -17,7 +17,7 @@ Jeder Nutzer bekommt ein eigenes Netz zugewiesen, in dem er ebenfalls nur seine 
 
 Alle Container, die über das Internet erreichbar sein sollen müssen dem `traefik` Netzwerk zugewiesen werden um die Auflösung der URLs durch Traefik zu ermöglichen.
 
-![Cloudhost_Network__4_.svg](uploads/60ea25d384b4b0a47de7a8207348037a/Cloudhost_Network__4_.svg)
+![Network.svg](uploads/69299ce230586a33939ed014a0e80324/Network.svg)
 
 
 
