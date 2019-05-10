@@ -174,7 +174,7 @@ const router = new Router({
     }
   ]
 });
-``
+```
 
 Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. *Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert* um unbefugten einen Informationen zu geben.
 
@@ -204,7 +204,17 @@ router.beforeEach((to, from, next) => {
 Mixins sind Funktionen, die im Frontend in mehreren Komponenten verwendet werden können. Diese werden in sogenannten Mixins geschrieben und bei Bedarf einer Vue-Komponente eingespeist um redundanten Code zu vermeiden.  
 Ein Beispiel dafür ist der Check, ob ein Nutzer eine bestimmte Rolle besitzt:
 
-![Mixin](uploads/7eb8a25f9554cec4da6fe305d2321a77/Mixin.png)
+```js
+export default {
+  methods: {
+    // check if user has a given role by string
+    checkRole(role) {
+      return this.$store.state.user.roles.find(roleName => role === roleName);
+    }
+  }
+};
+
+```
 
 
 ## Vuex(Store)
@@ -224,4 +234,28 @@ Für HTTP Requests wird Axios verwendet. Dieser stellt einen Wrapper um die Brow
 
 Desweiten kann eine `baseUrl` festgelegt werden um nicht immer die volle URL bei jedem Request angeben zu müssen.
 
-![Axios](uploads/07466977812a32e569322fcbf0ac7d8c/Axios.png)
+```js
+import axios from 'axios';
+import * as Cookies from 'js-cookie';
+
+// set axios base url
+const instance = axios.create({
+  baseURL: `${process.env.VUE_APP_BACKEND_URL}`
+});
+
+// send cookie with request if available
+instance.interceptors.request.use(
+  config => {
+    const jwt = Cookies.get('jwt');
+    if (jwt) {
+      config.withCredentials = true;
+    }
+
+    return config;
+  },
+  error => Promise.reject(error)
+);
+
+export default instance;
+
+```
