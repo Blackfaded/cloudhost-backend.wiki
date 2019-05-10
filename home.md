@@ -1,4 +1,4 @@
-# Beschreibung
+# Cloudhost
 
 Die Cloudhost ist ein Projekt zum hosten studentischer Node.js Anwendungen.
 
