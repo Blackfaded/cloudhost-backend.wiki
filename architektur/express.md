@@ -19,10 +19,36 @@ Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation#con
 
 Zudem stellt der API Server verschiedene Socketverbindungen bereit um dem Client Echtzeitdaten bereitzustellen. So sieht der Nutzer z.B. seinen Fortschritt bei der Erstellung einer Applikation. 
 
-![logs](uploads/6df9628aeabe03a95149e789680c8f06/logs.png)
+```js
+io.of('/logs').on('connection', (socket) => {
+	socket.on('getLogs', logController.sendLogs(socket));
+});
+```
 
-![logs2](uploads/cc1098859e1a77fc160dde75fdc6845f/logs2.png)
+```js
+class LogController {
+	sendLogs(socket) {
+		return async (data) => {
+			try {
+				const { token, appName } = data;
+				const decoded = jwt.verify(token, config.jwt.secret);
+				const userName = userController.getUserName({ email: decoded.email });
+				const logStream = await logController.getLogStream(userName, appName);
+				logStream.on('data', (chunk) => {
+					socket.emit('logs', chunk.toString('utf8'));
+				});
 
+				socket.on('disconnect', () => {
+					console.log('logstream destroyed');
+					logStream.destroy();
+				});
+			} catch (error) {
+				console.log({ error });
+			}
+		};
+	}
+}
+```
 
 ### Authentifikation
 
