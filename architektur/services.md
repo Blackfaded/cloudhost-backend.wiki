@@ -10,7 +10,7 @@ Das Cloudhost System besteht aus vier Docker-Services und einem zusätzlichen ex
 
 Bei Aufruf von [https://cloudhost.hsrw.eu](https://cloudhost.hsrw.eu) liefert ein NGINX-Server das statische Frontend aus.  
 Das Frontend kann mit der dem Express-Server über [https://cloudhost.hsrw.eu/api](https://cloudhost.hsrw.eu/api) kommunizieren.  
-Das Backend kommuniziert mit dem [HSRW Gitlab-Server](https://git.hsrw.eu) um den Nutzer zu authentifizieren. 
+Das Backend kommuniziert mit dem [HSRW Gitlab-Server](https://git.hsrw.eu) um den Nutzer zu authentifizieren.   
 Bei Aufruf von [https://cloudhost.hsrw.eu/portainer](https://cloudhost.hsrw.eu/portainer) liefert Traefik den Portainer-Service aus, der sich gegen das Cloudhost-Backend autentifiziert.  
 
 ![Service_Communication](uploads/ecbed610d4017890df3bea2d79a2b43f/Service_Communication.png)
