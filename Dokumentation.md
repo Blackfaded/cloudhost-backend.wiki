@@ -1,7 +1,7 @@
 
 # API
 
-Die API Schnittstelle ist unter [diesem Link](http://api.cloudhost.hsrw.eu/docs/api) erreichbar.
+Die API Schnittstelle ist unter [diesem Link](http://cloudhost.hsrw.eu/api/docs/api) erreichbar.
 
 Die Dokumentation wurde mit [swagger.io](https://swagger.io/) generiert.  
 Sie enthält die Spezifikation der Schnittstellen und ist nur für eingeloggte Administratoren im [Cloudhost](http://cloudhost.hsrw.eu) verfügbar.  
@@ -16,7 +16,7 @@ Sie enthält die Spezifikation der Schnittstellen und ist nur für eingeloggte A
 
 
 # Controller
-Die Controller Dokumentation ist unter [diesem Link](http://api.cloudhost.hsrw.eu/docs/controller) erreichbar.
+Die Controller Dokumentation ist unter [diesem Link](http://cloudhost.hsrw.eu/api/docs/controller) erreichbar.
 
 Die Dokumentation wurde mit [jsdoc](http://usejsdoc.org/) generiert.  
 Sie enthält die Controllerfunktionen des Cloudhost Backends und ist nur für eingeloggte Administratoren im [Cloudhost](http://cloudhost.hsrw.eu) verfügbar.  
