@@ -22,6 +22,6 @@ Wie die Dienste gestartet werden wird weiter unten nach der Einrichtung aller Di
 
 Wie die verschiedenen Umgebungen aufgesetzt werden ist hier zu sehen:
 
-* [Development](how-to-setup/Development)
-* [Staging](how-to-setup/Staging)
-* [Production](how-to-setup/Production)
+* [Development](how-to-setup/02_development)
+* [Staging](how-to-setup/03_staging)
+* [Production](how-to-setup/04_production)
