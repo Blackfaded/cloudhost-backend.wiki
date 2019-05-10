@@ -69,6 +69,7 @@ Unter Windows befindet sich die Datei in `C:\Windows\System32\drivers\etc\hosts`
 # ... In der Datei stehen wahrscheinlich schon Einträge. Dann einfach folgendes hinten ran hängen
 127.0.0.1 cloudhost.localhost
 127.0.0.1 cloudhost.localhost/api
+127.0.0.1 cloudhost.localhost/portainer
 ```
 
 
