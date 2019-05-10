@@ -92,7 +92,7 @@ Dies wird über folgende Labels konfiguriert:
 'traefik.backend': '/mongo/john.doe',
 'traefik.docker.network': 'traefik',
 'traefik.frontend.rule': 'Host:cloudhost.hsrw.eu;PathPrefix:/mongo/john.doe', // Mongo-Express Service ist erreichbar unter cloudhost.hsrw.eu/mongo/username,
-'traefik.frontend.auth.forward.address': 'api.cloudhost.hsrw.eu/auth/mongoexpress',
+'traefik.frontend.auth.forward.address': 'cloudhost.hsrw.eu/api/auth/mongoexpress',
 'traefik.port': '8081'
 ```
 
@@ -127,10 +127,10 @@ Die API- sowie Controller-Dokumentation ist nicht frei zugänglich und kann nur 
 
 `cloudhost-backend/routes/api/v1/docs.js`
 ```js
-// Swagger Docs sind über api.cloudhost.hsrw.eu/docs/api verfügbar
+// Swagger Docs sind über cloudhost.hsrw.eu/api/docs/api verfügbar
 router.use('/api', isAdmin, swaggerUi.serve, swaggerUi.setup(specs));
 
-// Controller Docs sind über api.cloudhost.hsrw.eu/docs/controller verfügbar
+// Controller Docs sind über cloudhost.hsrw.eu/api/docs/controller verfügbar
 router.use('/controller', isAdmin, express.static(path.join(__dirname, '../../../docs')));
 ```
 
@@ -158,7 +158,7 @@ Portainer ist ebenfalls nicht frei zugänglich und nur für Cloudhost Administra
 `cloudhost-docker/docker-compose.yml` 
 ```yaml
 - 'traefik.frontend.rule=Host:cloudhost.hsrw.eu;PathPrefixStrip:/portainer'
-- 'traefik.frontend.auth.forward.address=http://api.cloudhost.hsrw.eu/auth/portainer'
+- 'traefik.frontend.auth.forward.address=http://cloudhost.hsrw.eu/api/auth/portainer'
 ```
 
 `cloudhost-backend/routes/api/v1/index.js`
