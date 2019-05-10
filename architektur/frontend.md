@@ -81,11 +81,122 @@ Die Dateien in Components Order sind die einzelnen UI Elemente, die an jeder Ste
 Der Vue-Router übernimmt die Aufgabe des lokalen routings der Anwendung. Da es sich bei der Anwendung um eine Single-Page-Application handelt gibt es diese Routen nur virtuell auf dem Client.  
 In der Router-Konfiguration werden die jeweiligen Routen festgelegt und die jeweilige `view`-Komponente dieser Route zugewiesen. Diese `view`-Komponente kann ebenfalls beliebig viele Subkomponenten enthalten.
 
-![Router](uploads/557194ee6e007f4178394bdac90bacce/Router.png)
+```js
+const router = new Router({
+  mode: 'history',
+  routes: [
+    {
+      path: '/',
+      redirect: '/auth'
+    },
+    {
+      path: '/auth',
+      name: 'auth',
+      component: Auth
+    },
+    {
+      path: '/dashboard',
+      name: 'dashboard',
+      component: Dashboard,
+      meta: {
+        layout: 'default',
+        requiresAuth: true
+      }
+    },
+    {
+      path: '/help',
+      name: 'help',
+      component: Help,
+      meta: {
+        layout: 'default',
+        requiresAuth: true
+      }
+    },
+    {
+      path: '/mongo',
+      name: 'mongo',
+      component: Mongo,
+      meta: {
+        layout: 'default',
+        requiresAuth: true
+      }
+    },
+    {
+      path: '/node',
+      name: 'node',
+      component: Nodejs,
+      meta: {
+        layout: 'default',
+        requiresAuth: true
+      }
+    },
+    {
+      path: '/node/:id',
+      name: 'node-application',
+      component: NodejsApplication,
+      meta: {
+        layout: 'default',
+        requiresAuth: true
+      }
+    },
+    {
+      path: '/admin',
+      name: 'admin',
+      component: Admin,
+      meta: {
+        layout: 'default',
+        requiresAuth: true,
+        requiresRole: ['admin']
+      },
+      children: [
+        {
+          path: 'users',
+          name: 'admin-users',
+          component: AdminUsers,
+          meta: {
+            layout: 'default'
+          }
+        },
+        {
+          path: 'users/:id',
+          name: 'admin-user-edit',
+          component: AdminUserEdit,
+          meta: {
+            layout: 'default'
+          }
+        }
+      ]
+    },
+    {
+      path: '*',
+      name: 'fourofour',
+      component: FourOFour
+    }
+  ]
+});
+``
 
 Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. *Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert* um unbefugten einen Informationen zu geben.
 
-![Router2](uploads/d2597f2a294a2fb005f983062309bb12/Router2.png) 
+```js
+// gets executed before each route change
+router.beforeEach((to, from, next) => {
+  if (to.matched.some(record => record.meta.requiresAuth)) {
+    // this route requires auth, check if logged in
+    // if not, redirect to login page.
+    if (!isLoggedIn()) {
+      // redirect to /auth when not logged in
+      next({
+        path: '/auth'
+      });
+    } else {
+      next();
+    }
+  } else {
+    next(); // make sure to always call next()
+  }
+});
+```
 
 
 ## Mixins
