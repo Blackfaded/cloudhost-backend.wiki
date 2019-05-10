@@ -24,6 +24,11 @@ server {
     proxy_set_header        X-Real-IP               $remote_addr;
     proxy_set_header        X-Forwarded-For         $proxy_add_x_forwarded_for;
   }
+  # if api server is not available user nginx as proxy to send 404
+  location /api {
+    default_type application/json;
+    return 404 '{"code":"1", "message": "Api Server not available"}';
+  }
 }
 ```
 
