@@ -39,11 +39,11 @@ class LogController {
 				});
 
 				socket.on('disconnect', () => {
-					console.log('logstream destroyed');
+					appLogger.info('logstream destroyed');
 					logStream.destroy();
 				});
 			} catch (error) {
-				console.log({ error });
+				appLogger.error(error);
 			}
 		};
 	}
