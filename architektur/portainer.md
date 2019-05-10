@@ -4,15 +4,13 @@ Portainer ist ein zusätzlicher Dienst im Cloudhost-System, der es Administrator
 
 Portainer ist unter [diesem Link](http://cloudhost.hsrw.eu/portainer/) zu erreichen, sofern Sie Administrator im Cloudhost-System sind.  
 
-Sie müssen im Cloudhost-System eingeloggt sein um den Dienst zu erreichen. Dieser ist auch über die Navigation im Cloudhost selber erreichbar.
-
-![image](uploads/a9d2c9185099a25522c85ad99cffcb4b/image.png)
-
-
-
 ![image](uploads/a0b4c1219940b577b561faae3fc6d7cc/image.png)
 
 
+Sie müssen im Cloudhost-System eingeloggt sein um den Dienst zu erreichen. Dieser ist auch über die Navigation im Cloudhost selber erreichbar.
+
+
+![image](uploads/a9d2c9185099a25522c85ad99cffcb4b/image.png)
 
 
 
