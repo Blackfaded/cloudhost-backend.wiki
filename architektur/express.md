@@ -17,7 +17,7 @@ Zur vollständigen Dokumentation der Controller geht es [hier](dokumentation#con
 
 ### Sockets
 
-Zudem stellt der API Server verschiedene Socketverbindungen bereit um dem Client Echtzeitdaten bereitzustellen. So sieht der Nutzer z.B. seinen Fortschritt bei der Erstellung einer Applikation. 
+Zudem stellt der API Server verschiedene Socketverbindungen bereit um dem Client Echtzeitdaten zur Verfügung zu stellen. So sieht der Nutzer z.B. im Frontend die Logs seiner Container-Anwendung live. 
 
 ```js
 io.of('/logs').on('connection', (socket) => {
