@@ -32,7 +32,7 @@ server {
 }
 ```
 
-In der NGINX Konfiguration sieht man, dass alle Dateien im ordner /user/share/nginx/html statisch ausgeliefert werden. Diese werden beim Bauen des Dockerimages in diesen Ordner kopiert:
+In der NGINX Konfiguration sieht man, dass alle Dateien im Ordner /user/share/nginx/html statisch ausgeliefert werden. Diese werden beim Bauen des Dockerimages in diesen Ordner kopiert:
 
 ```bash
 # ...
