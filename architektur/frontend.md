@@ -176,7 +176,7 @@ const router = new Router({
 });
 ```
 
-Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. *Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert* um unbefugten einen Informationen zu geben.
+Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. **Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert** um Unbefugten keine Informationen zu geben.
 
 ```js
 // gets executed before each route change
