@@ -48,3 +48,27 @@ labels: {
     LABEL traefik.frontend.rule="Host:${host};PathPrefixStrip:/${mountPath}"
     LABEL traefik.port="8080"
 ```
+
+# TLS
+
+Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim DFN ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.
+
+Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.
+In diesem befindet sich das Zertifikat selber (`cert.pem`), der Key zum entschlüsseln (`key.pem`) passwortgeschützt und nocheinmal der Key zum entschlüsseln als nicht-passwortgeschützt (`key.unencrypted.pem`).
+
+Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit in den Container eingebunden:
+
+`cloudhost-docker/docker-compose.staging.yml`
+```yaml
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock # So that Traefik can listen to the Docker events
+      - ./traefik/traefik.staging.toml:/etc/traefik/traefik.toml # Traefik configuration file      
+      - ./certs/cert.pem:/cert.pem # Mount Certificate to Traefik Container
+      - ./certs/key.unencrypted.pem:/privkey.pem # Mount privatekey to Traefik Container
+```
+
+Nach dem Einbinden sind diese im Traefik-Container selber im Rootverzeichnis auffindbar.
+
+Über die Traefik.staging.toml Datei wird der Traefik Server konfiguriert diese zu nutzen und jeden HTTP-Request auf einen HTTPS-Request umzuleiten.
+
+`cloudhost-`
