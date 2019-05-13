@@ -51,7 +51,7 @@ labels: {
 
 # TLS
 
-Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim DFN ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.
+Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim [DFN](https://www.dfn.de/) ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.
 
 Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.
 Das Passwort für dieses Zertifikat ist bei Prof. Dr. Thomas Richter zu erfragen.
