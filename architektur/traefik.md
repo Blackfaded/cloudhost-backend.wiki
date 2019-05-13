@@ -54,6 +54,7 @@ labels: {
 Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim DFN ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.
 
 Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.
+Das Passwort für dieses Zertifikat ist bei Prof. Dr. Thomas Richter zu erfragen.
 In diesem befindet sich das Zertifikat selber (`cert.pem`), der Key zum entschlüsseln (`key.pem`) passwortgeschützt und nocheinmal der Key zum entschlüsseln als nicht-passwortgeschützt (`key.unencrypted.pem`).
 
 Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit in den Container eingebunden:
@@ -64,11 +65,31 @@ Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit 
       - /var/run/docker.sock:/var/run/docker.sock # So that Traefik can listen to the Docker events
       - ./traefik/traefik.staging.toml:/etc/traefik/traefik.toml # Traefik configuration file      
       - ./certs/cert.pem:/cert.pem # Mount Certificate to Traefik Container
-      - ./certs/key.unencrypted.pem:/privkey.pem # Mount privatekey to Traefik Container
+      - ./certs/key.unencrypted.pem:/privkey.pem # Mount unencrypted privatekey to Traefik Container
 ```
 
 Nach dem Einbinden sind diese im Traefik-Container selber im Rootverzeichnis auffindbar.
 
-Über die Traefik.staging.toml Datei wird der Traefik Server konfiguriert diese zu nutzen und jeden HTTP-Request auf einen HTTPS-Request umzuleiten.
+Über die Traefik.staging.toml Datei wird der Traefik-Server konfiguriert diese zu nutzen und jeden HTTP-Request auf einen HTTPS-Request umzuleiten.
 
-`cloudhost-`
+`cloudhost-docker/traefik/traefik.staging.toml`
+```toml
+defaultEntryPoints = ["http","https"]
+logLevel = "DEBUG"
+
+[entryPoints]
+  [entryPoints.http]
+  address = ":80"
+    [entryPoints.http.redirect] # redirect every http request to https
+    entryPoint = "https"
+  [entryPoints.https]
+  address = ":443"
+  [entryPoints.https.tls]
+    [[entryPoints.https.tls.certificates]] # use certificates
+    certFile = "/cert.pem"
+    keyFile = "/privkey.pem"
+
+[docker]
+# domain = "docker.localhost"
+exposedByDefault = false # don't atach every container to traefik unless speciefied
+```
