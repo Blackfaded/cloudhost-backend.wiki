@@ -1,6 +1,6 @@
 # Cloudhost
 
-Die Cloudhost ist ein Projekt zum hosten studentischer Node.js Anwendungen.
+Das Cloudhost ist ein Projekt zum hosten studentischer Node.js Anwendungen.
 
 * [Dokumentation](Dokumentation)
 * Architektur
