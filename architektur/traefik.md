@@ -38,7 +38,7 @@ labels: {
 }
 ```
 
-### Nutercontainer Dockerfile
+### Nutzercontainer Dockerfile
 ```bash
     LABEL traefik.enable=true
     LABEL traefik.backend="${mountPath}"
