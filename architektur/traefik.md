@@ -55,7 +55,14 @@ Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu versch
 
 Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.  
 Das Passwort für dieses Zertifikat ist bei Prof. Dr. Thomas Richter zu erfragen.  
-In diesem befindet sich das Zertifikat selber (`cert.pem`), der Key zum entschlüsseln (`key.pem`) passwortgeschützt und nocheinmal der Key zum entschlüsseln als nicht-passwortgeschützt (`key.unencrypted.pem`).  
+In diesem befindet sich das Zertifikat selber (`cert.pem`) und der Key zum entschlüsseln des Zertifikates als passwortgeschützte Variante (`key.pem`) und noch einmal als nicht-passwortgeschützte Variante (`key.unencrypted.pem`).  
+Damit Traefik das Zertifikat entschlüsseln und einbinden kann muss der Key als nicht-passwortgeschützte Variante vorliegen.
+
+Mit folgendem Befehl wird der Passwortschutz eines verschlüsselten Keys entfernt und der Key als `key.unencrypted.pem` abgelegt:
+
+```bash
+openssl rsa -in key.pem -out key.unencrypted.pem -passin pass:KEY_PASSWORD_HERE
+```
 
 Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit in den Container eingebunden:
 
