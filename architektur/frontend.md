@@ -42,7 +42,7 @@ COPY ./nginx/staging/nginx.conf /etc/nginx/conf.d/default.conf
 # ...
 ```
 
-Desweiteren werden die Request von Socket.io an das Backend weitergeleitet. (Socket.io kann nur auf eine Domain ohne Pfad verbinden, z.B. cloudhost.hsrw.eu. Der Request soll aber an das Backend unter cloudhost.hsrw.eu/api geleitet werden)
+Desweiteren werden die Requests von Socket.io an das Backend weitergeleitet. (Socket.io kann nur auf eine Domain ohne Pfad verbinden, z.B. cloudhost.hsrw.eu. Der Request soll aber an das Backend unter cloudhost.hsrw.eu/api geleitet werden).  
 
 ## Generelles
 
