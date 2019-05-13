@@ -51,11 +51,11 @@ labels: {
 
 # TLS
 
-Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim [DFN](https://www.dfn.de/) ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.
+Um alle Anwendungen, die mit Traefik erreichbar gemacht wurden mit TLS zu verschlüsseln wurde beim [DFN](https://www.dfn.de/) ein Zertifikat beantragt und in der Traefik Konfiguration hinterlegt.  
 
-Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.
-Das Passwort für dieses Zertifikat ist bei Prof. Dr. Thomas Richter zu erfragen.
-In diesem befindet sich das Zertifikat selber (`cert.pem`), der Key zum entschlüsseln (`key.pem`) passwortgeschützt und nocheinmal der Key zum entschlüsseln als nicht-passwortgeschützt (`key.unencrypted.pem`).
+Die Zertifikate für den Staging-Server befinden sich im Ordner `cloudhost/cloudhost-docker/certs`.  
+Das Passwort für dieses Zertifikat ist bei Prof. Dr. Thomas Richter zu erfragen.  
+In diesem befindet sich das Zertifikat selber (`cert.pem`), der Key zum entschlüsseln (`key.pem`) passwortgeschützt und nocheinmal der Key zum entschlüsseln als nicht-passwortgeschützt (`key.unencrypted.pem`).  
 
 Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit in den Container eingebunden:
 
@@ -68,9 +68,9 @@ Damit diese im Traefik Container erreichbar sind werden diese über Volumes mit 
       - ./certs/key.unencrypted.pem:/privkey.pem # Mount unencrypted privatekey to Traefik Container
 ```
 
-Nach dem Einbinden sind diese im Traefik-Container selber im Rootverzeichnis auffindbar.
+Nach dem Einbinden sind diese im Traefik-Container selber im Rootverzeichnis auffindbar.  
 
-Über die Traefik.staging.toml Datei wird der Traefik-Server konfiguriert diese zu nutzen und jeden HTTP-Request auf einen HTTPS-Request umzuleiten.
+Über die Traefik.staging.toml Datei wird der Traefik-Server konfiguriert diese zu nutzen und jeden HTTP-Request auf einen HTTPS-Request umzuleiten.  
 
 `cloudhost-docker/traefik/traefik.staging.toml`
 ```toml
