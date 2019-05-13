@@ -52,10 +52,10 @@ Es verfügt wie React.js und Angular über Two-Way-Databinding, einen clientseit
 Zudem besitzt Vue.js über eine hervorragende Dokumentation und eine aktive Community, was für das Weiterführen des Projektes durch andere Entwickler sehr von Vorteil ist.  
 Desweiteren ist die Größe von Vue.js um mehr als das zehnfache kleiner als Angular2(+). Dies ist vorallem für die mobile Nutzung der Anwendung von Vorteil. Trotz seiner geringen Größe bietet es alle Funktionen, die für die Entwicklung einer modernen SPA notwendig sind.  
 
-Eine weitere Besonderheit von Vue.js sind die sogenannten Single-FileComponents, von nunan SFCs. Die in Vue.js genutzten Komponenten werden als einzelne Datei geschrieben, die ein `<template>`, `<script>` und `<style>` Tag beinhalten. Dies ermöglicht z.B. scoped CSS um das geschriebene CSS nur für diese Komponente zu verwenden - ein Vorteil, der Klassenkonﬂikte in der Andwendung eliminiert.  
+Eine weitere Besonderheit von Vue.js sind die sogenannten Single-FileComponents, von nunan SFCs. Die in Vue.js genutzten Komponenten werden als einzelne Datei geschrieben, die ein `<template>`, `<script>` und `<style>` Tag beinhalten. Dies ermöglicht z.B. scoped CSS um das geschriebene CSS nur für diese Komponente zu verwenden - ein Vorteil, der Klassenkonﬂikte in der Anwendung eliminiert.  
 Auch dient es der Übersicht, da sich alle zur Komponente gehörenden Eigenschaften an einem Ort beﬁnden.  
 
-Der Module Bundler Webpack compiliert diese SFCs mithilfe des `vue-loaders` zu ES5-Javascript Dateien, die an den Client ausgeliefert werden um so auch alte Browser zu unterstützen. Durch Webpack lässt sich auch SCSS in den Vue Komponenten nutzen, da es ebenfalls durch einen Webpackloader zu CSS kompiliert wird.  
+Der Module Bundler Webpack kompiliert diese SFCs mithilfe des `vue-loaders` zu ES5-Javascript Dateien, die an den Client ausgeliefert werden um so auch alte Browser zu unterstützen. Durch Webpack lässt sich auch SCSS in den Vue Komponenten nutzen, da es ebenfalls durch einen Webpack-Loader zu CSS kompiliert wird.  
 
 Das Frontend wird beim Build Prozess mit Webpack minimiert und anschließend über einen NGINX Server an den Client ausgeliefert.
 
