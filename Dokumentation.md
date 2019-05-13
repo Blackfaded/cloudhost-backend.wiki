@@ -5,6 +5,7 @@ Die API Schnittstelle ist unter [diesem Link](http://cloudhost.hsrw.eu/api/docs/
 
 Die Dokumentation wurde mit [swagger.io](https://swagger.io/) generiert.  
 Sie enthält die Spezifikation der Schnittstellen und ist nur für eingeloggte Administratoren im [Cloudhost](http://cloudhost.hsrw.eu) verfügbar.  
+Die Quelldateien für die Swagger-Dokumentation befinden sich im Ordner `cloudhost-backend/swagger`.
 
 ![image](uploads/b62a953f5cd3dbbb3b0f6c3212ce15d4/image.png)
 
