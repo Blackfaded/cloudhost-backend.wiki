@@ -52,4 +52,4 @@ class LogController {
 
 ### Authentifikation
 
-Die API stellt zudem Routen für die Authentifizierung mit Traefik bereit. Siehe [Authentifikation](archirektur/authentification).
+Die API stellt zudem Routen für die Authentifizierung mit Traefik bereit. Siehe [Authentifikation](archirektur/authentifikation).
