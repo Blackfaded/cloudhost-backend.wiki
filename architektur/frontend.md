@@ -223,7 +223,7 @@ Im Mittelpunkt einer Vue-Anwendung steht der Store. Der Store ist ein globaler C
 
 * Die Daten im Store sind `reactive`, das heißt, wenn sich der `state` des Stores ändert werden alle Vue-Komponenten neu gerendert, die Daten aus dieser Änderung beziehen.
 
-* Desweiteren implementiert ein Store nach der Flux-Archirektur `Actions` und `Mutations`. Actions können von der Anwendung ausgelöst werden und asynchrone Aufgaben erledigen, wie z.B. das holen von allen Nutzerprojekten vom Backend. Nachdem in diesem Beispiel alle Projekte geholt wurden kann der State des Stores über eine Mutation in den State geschrieben werden. Mutations dürfen keine asynchronen Aufgaben erledigen, sollen idealerweise sogar nur die von der Action erhaltenen Daten in den State schreiben. Dies stellt sicher, dass jede Änderung erfasst wird und die Komponenten neu gerendert werden können.
+* Desweiteren implementiert ein Store nach der Flux-Archirektur `Actions` und `Mutations`. Actions können von der Anwendung ausgelöst werden und asynchrone Aufgaben erledigen, wie z.B. das holen von allen Nutzerprojekten vom Backend. Nachdem in diesem Beispiel alle Projekte geholt wurden kann der State des Stores über eine Mutation in den State geschrieben werden. Mutations dürfen keine asynchronen Aufgaben erledigen und sollen idealerweise sogar nur die von der Action erhaltenen Daten in den State schreiben. Dies stellt sicher, dass jede Änderung erfasst wird und die Komponenten neu gerendert werden können.
 
 ![vuex](uploads/daced20622a6ff298c06dab907c62bfe/vuex.png)
 
