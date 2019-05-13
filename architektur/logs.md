@@ -1,7 +1,7 @@
 # Winston
 
 Winston ist ein Logger für Node.js, der es ermöglicht mehrere Loglevel zu konfigurieren.  
-Das heißt es können Debug-Logs in der Entwicklungsumgebung ausgegeben, Info-Logs in der Production-Umgebung.  
+Das heißt es können Debug-Logs in der Entwicklungsumgebung ausgegeben werden, Info-Logs in der Production-Umgebung.  
 Während der Entwicklung werden Logs zudem in die Console geloggt um einfach nachvollziehen zu können, wo ein Problem auftrat.
 
 Die Error-Logs werden auf dem Staging server in der Datei `~/cloudhost/cloudhost-backend/logs/app-errors.logs` gespeichert, die Info-Logs in der Datei `~/cloudhost/cloudhost-backend/logs/app.logs`.
