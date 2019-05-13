@@ -72,14 +72,14 @@ Diese Struktur ermöglicht einen einheitlichen Datenfluss, da die dynamischen Da
 
 ### Components
 
-Die Dateien in Components Order sind die einzelnen UI Elemente, die an jeder Stelle der Applikation wiederverwendet werden können. Diese sind nur für die Darstellung der Daten verantwortlich und verarbeiten keine API Anfragen (Bis auf das Modal zum Erstellen einer Anwendung und dem Switch, der die Anwendung starten und stoppen kann, da diese Komponenten sehr spezielle Aufgaben besitzen)
+Die Dateien in Components Order sind die einzelnen UI Elemente, die an jeder Stelle der Applikation wiederverwendet werden können. Diese sind nur für die Darstellung der Daten verantwortlich und verarbeiten keine API Anfragen (bis auf das Modal zum Erstellen einer Anwendung und dem Switch, der die Anwendung starten und stoppen kann, da diese Komponenten sehr spezielle Aufgaben besitzen).
 
 ![Components](uploads/fc5f37735097b17827a8d8be71bfa683/Components.png)
 
 ## Router
 
-Der Vue-Router übernimmt die Aufgabe des lokalen routings der Anwendung. Da es sich bei der Anwendung um eine Single-Page-Application handelt gibt es diese Routen nur virtuell auf dem Client.  
-In der Router-Konfiguration werden die jeweiligen Routen festgelegt und die jeweilige `view`-Komponente dieser Route zugewiesen. Diese `view`-Komponente kann ebenfalls beliebig viele Subkomponenten enthalten.
+Der Vue-Router übernimmt die Aufgabe des lokalen Routings der Anwendung. Da es sich bei der Anwendung um eine Single-Page-Application handelt gibt es diese Routen nur virtuell auf dem Client.  
+In der Router-Konfiguration werden die jeweiligen Routen festgelegt und die jeweilige `view`-Komponente dieser Route zugewiesen. Diese `view`-Komponenten können ebenfalls beliebig viele Subkomponenten enthalten.
 
 ```js
 const router = new Router({
