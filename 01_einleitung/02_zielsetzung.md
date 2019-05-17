@@ -1,1 +1,1 @@
-.
+Um das Cloudhost zukunftssicher, wartbar und erweiterbar zu halten ist es ratsam das Stack auf moderne Technologien zu refactorn und eine erweiterte Fehlerbehandlung zu implementieren um die Verfügbarkeit des Dienstes zu optimieren.
