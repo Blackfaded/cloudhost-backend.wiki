@@ -163,7 +163,9 @@ Portainer ist ebenfalls nicht frei zugänglich und nur für Cloudhost Administra
 
 `cloudhost-backend/routes/api/v1/index.js`
 ```js
-// Zuerst wird über passport.authenticate der Nutzer authentifiziert und über die Middleware 'isAdmin' geprüft, ob dieser Berechtigt ist auf die Portainer Instanz zuzugreifen.
+/* Zuerst wird über passport.authenticate der Nutzer authentifiziert und über die Middleware 'isAdmin' geprüft,
+ * ob dieser Berechtigt ist auf die Portainer Instanz zuzugreifen.
+ */
 router.get('/portainer', passport.authenticate('jwt', { session: false }), isAdmin, (req, res) => {
 	try {
 		return res.status(200).send();
