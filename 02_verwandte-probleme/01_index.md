@@ -1,4 +1,0 @@
-Da Webtechnologien ein sich immer weiterentwickelndes Gebiet darstellen, ist es klar, dass Anwendungen mit der Zeit veraltete Technologien nutzen - die sogenannten Legacy Anwendungen.  
-Frühere Entwicklungen von Webseiten mit jQuery sind eine dieser Anwendungen. jQuery nutzt Wrapper um native HTML und Javascript Elemente und kann nur auf dem DOM operieren. Es ist daher nicht reaktiv zu Änderungen.  
-
-Moderne Frameworks wie Vue, React oder Angular setzen auf Reaktivität in einem virtuellen DOM. Hierbei schauen sogenannte Watcher auf die Daten und triggern bei Änderung ein erneutes Rendern betroffener Komponenten im virtuellen DOM.
