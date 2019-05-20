@@ -1,1 +1,3 @@
 Um das Cloudhost zukunftssicher, wartbar und erweiterbar zu halten ist es ratsam das Stack auf moderne Technologien zu refactorn und eine erweiterte Fehlerbehandlung zu implementieren um die Verfügbarkeit des Dienstes zu optimieren.
+
+So können z.B. neue Dienste wie eine MySQL Datenbank, eine Python- oder PHP-Umgebung für die Nutzer implementiert werden und dabei auf bestehende Controller zurückgreifen.
