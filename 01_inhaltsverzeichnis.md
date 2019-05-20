@@ -20,4 +20,4 @@
     - [Logs](06_implementierung/08_logs)
     - [Portainer](06_implementierung/09_portainer)
     - [Server Startup](06_implementierung/10_server startup)
-
+- [Dokumentation](07_dokumentation)
