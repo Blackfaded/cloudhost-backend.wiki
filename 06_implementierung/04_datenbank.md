@@ -2,7 +2,7 @@
 
 [Sequelize](http://docs.sequelizejs.com/) ist ein [ORM](https://de.wikipedia.org/wiki/Objektrelationale_Abbildung) für Node.js, das es ermöglicht ohne Queries zu schreiben mit der der Datenbank zu kommunizieren.  
 
-Beim Start des Servers erden in der Datei `bin/www.js` die Sequelize Models synchronisiert:
+Beim Start des Servers werden in der Datei `bin/www.js` die Sequelize Models synchronisiert:
 ```js
 // Synchronisiere Datenbank
 models.sequelize.sync().then(async () => {
