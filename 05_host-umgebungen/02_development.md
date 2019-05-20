@@ -13,7 +13,6 @@ git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
 
 In den [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) und [Cloudhost Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) Projekten liegt jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
 Im root Verzeichnis muss eine `.env.development` Datei erstellt werden und der Inhalt der `.env.example` Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
-Im Projekt [Cloudhost Docker](https://git.hsrw.eu/cloudhost/cloudhost-docker) liegt eine `.env` Datei, die ebenfalls ausgefpllt werden muss.
 
 ### Beispiel Backend
 ```bash
@@ -49,13 +48,6 @@ BACKEND=http://192.168.16.4:3000 # Zur Ermittlung der IP muss lokal mit 'docker 
 VUE_APP_BACKEND_URL=http://cloudhost.locahost/api
 
 VUE_APP_DOMAIN=http://cloudhost.localhost
-```
-
-### Beispiel Docker
-```bash
-FRONTEND_URL=cloudhost.localhost
-BACKEND_URL=cloudhost.localhost/api
-PROTOKOL=http
 ```
 
 ## Konfiguration des Hosts Files
