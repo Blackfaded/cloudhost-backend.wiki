@@ -20,6 +20,7 @@ Auf dem frisch aufgesetzten Staging-Server wurden folgende Dienste installiert:
 
 Diese Dienste sind Notwendung um das Cloudhost-System in Betrieb zu nehmen.  
 Bei einem Hostwechsel müssen diese Dienste also neu installiert werden.
+
 ## ssh
 Auf diesen kann sich mittels SSH verbunden werden. In Unix-System geschieht dies mit dem Befehlt `ssh hsrwadmin@193.175.200.236` oder mit `ssh hsrwadmin@staging.cloudhost.hsrw.eu`
 
