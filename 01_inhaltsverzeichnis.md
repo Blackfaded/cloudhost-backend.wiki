@@ -1,7 +1,23 @@
 - Einleitung
     - [Motivation](02_einleitung/01_motivation)
     - [Zielsetzung](02_einleitung/02_zielsetzung)
-- Technische Begrifflichkeiten
-    - [Relevante Begrifflichkeiten](03_technische-begrifflichkeiten/01_relevante-begrifflichkeiten)
-    - [Single Page Applications](03_technische-begrifflichkeiten/02_single-page-applications)
+- [Abkürzungsverzeichnis](03_abkürzungsverzeichnis)
+- Konzept
+    - Grundlegende Architekturentscheidungen](04_konzept/01_grundlegende architekturentscheidungen)
+    - [Datenmodell](04_konzept/02_datenmodell)
+- Host Umgebung
+    - [Generelles](05_host-umgebungen/01_general)
+    - [Development](05_host-umgebungen/02_development)
+    - [Staging](05_host-umgebungen/03_Staging)
+    - [Production](05_host-umgebungen/04_production)
+- Implementierung
+    - [Docker](06_implementierung/02_docker)
+    - [Traefik](06_implementierung/03_traefik)
+    - [Datenbank](06_implementierung/04_datenbank)
+    - [Frontend](06_implementierung/05_frontend)
+    - [Express](06_implementierung/06_express)
+    - [Authentifikation](06_implementierung/07_authentifikation)
+    - [Logs](06_implementierung/08_logs)
+    - [Portainer](06_implementierung/09_portainer)
+    - [Server Startup](06_implementierung/10_server startup)
 
