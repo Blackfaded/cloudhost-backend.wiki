@@ -35,20 +35,35 @@ const { host } = require('../../config/connections');
 populateDockerfile({ archive, runScript, mountPath, buildScript }) {
     const buildScriptString = buildScript ? `RUN npm run ${buildScript}` : '';
     return `\
-    FROM node:carbon-alpine ${/* baut das Image auf ein leichgewichtiges Node Image auf */}
-    WORKDIR /app ${/* setzt das Arbeitsverzeichtnis auf /app */}
-    ADD ${archive} . ${/* fügt das heruntergeladene Gitlab Repository Archiv hinzu und entpackt dieses */}
-    RUN cp -r */. . ${/* Kopiert die entpackten Daten in das aktuelle Verzeichnis ('/app') */}
-    RUN npm install ${/* installiert die node_modules */}
-    ${buildScriptString} ${/* falls der Methode ein Build Script zum Bauen der Nutzerapp mitgegeben wurde wird dieses hier ausgeführt */}
-    ENV PORT=8080 ${/* Setzt die Umgebungsvariable PORT im Container auf 8080 */}
-    EXPOSE 8080 ${/* Macht den Port 8080 nach außen erreichbar */}
-    LABEL traefik.enable=true ${/* Container wird von Traefik registriert */}
-    LABEL traefik.backend="${mountPath}" ${/* Container bekommt einen Namen für das Traefik UI */} 
-    LABEL traefik.docker.network="traefik" ${/* Container wird dem Traefik Netzwerk hinzugefügt */}
-    LABEL traefik.frontend.rule="Host:${host};PathPrefixStrip:/${mountPath}" ${/* Mounted die App auf dem Pfad 'cloudhost.hsrw.eu/username/appname' */}
-    LABEL traefik.port="8080" ${/* Traefik leitet intern auf den Port 8080 weiter */}
-    CMD ["npm", "run", "${runScript}"] ${/* App wird gestartet */}
-    USER node`; // Setzt den Nutzer des Containers auf node, damit der Nutzer keine Root Rechte hat
+    ${/* baut das Image auf ein leichgewichtiges Node Image auf */}
+    FROM node:carbon-alpine 
+    ${/* setzt das Arbeitsverzeichtnis auf /app */}
+    WORKDIR /app 
+    ${/* fügt das heruntergeladene Gitlab Repository Archiv hinzu und entpackt dieses */}
+    ADD ${archive} . 
+    ${/* Kopiert die entpackten Daten in das aktuelle Verzeichnis ('/app') */}
+    RUN cp -r */. . 
+    ${/* installiert die node_modules */}
+    RUN npm install 
+    ${/* falls der Methode ein Build Script zum Bauen der Nutzerapp mitgegeben wurde wird dieses hier ausgeführt */}
+    ${buildScriptString} 
+    ${/* Setzt die Umgebungsvariable PORT im Container auf 8080 */}
+    ENV PORT=8080 
+    ${/* Macht den Port 8080 nach außen erreichbar */}
+    EXPOSE 8080 
+    ${/* Container wird von Traefik registriert */}
+    LABEL traefik.enable=true 
+    ${/* Container bekommt einen Namen für das Traefik UI */} 
+    LABEL traefik.backend="${mountPath}" 
+    ${/* Container wird dem Traefik Netzwerk hinzugefügt */}
+    LABEL traefik.docker.network="traefik" 
+    ${/* Mounted die App auf dem Pfad 'cloudhost.hsrw.eu/username/appname' */}
+    LABEL traefik.frontend.rule="Host:${host};PathPrefixStrip:/${mountPath}" 
+    ${/* Traefik leitet intern auf den Port 8080 weiter */}
+    LABEL traefik.port="8080" 
+    ${/* App wird gestartet */}
+    CMD ["npm", "run", "${runScript}"] 
+    ${/* Setzt den Nutzer des Containers auf node, damit der Nutzer keine Root Rechte hat */}
+    USER node`;
 	}
 ```
