@@ -79,102 +79,40 @@ Die Dateien in Components Order sind die einzelnen UI Elemente, die an jeder Ste
 Der Vue-Router übernimmt die Aufgabe des lokalen Routings der Anwendung. Da es sich bei der Anwendung um eine Single-Page-Application handelt gibt es diese Routen nur virtuell auf dem Client.  
 In der Router-Konfiguration werden die jeweiligen Routen festgelegt und die jeweilige `view`-Komponente dieser Route zugewiesen. Diese `view`-Komponenten können ebenfalls beliebig viele Subkomponenten enthalten.
 
+Ein minimales Beispiel für einen Router in Vue sieht folgendermaßen aus:
+
 ```js
+import Component1 from '../components/Component1';
+import Component2 from '../components/Component2';
+
 const router = new Router({
   mode: 'history',
   routes: [
     {
       path: '/',
-      redirect: '/auth'
+      redirect: '/component1'
     },
     {
-      path: '/auth',
-      name: 'auth',
-      component: Auth
+      path: '/component1',
+      name: 'component1',
+      component: Component1
     },
     {
-      path: '/dashboard',
-      name: 'dashboard',
-      component: Dashboard,
+      path: '/component2',
+      name: 'component1',
+      component: Component2,
       meta: {
         layout: 'default',
         requiresAuth: true
       }
-    },
-    {
-      path: '/help',
-      name: 'help',
-      component: Help,
-      meta: {
-        layout: 'default',
-        requiresAuth: true
-      }
-    },
-    {
-      path: '/mongo',
-      name: 'mongo',
-      component: Mongo,
-      meta: {
-        layout: 'default',
-        requiresAuth: true
-      }
-    },
-    {
-      path: '/node',
-      name: 'node',
-      component: Nodejs,
-      meta: {
-        layout: 'default',
-        requiresAuth: true
-      }
-    },
-    {
-      path: '/node/:id',
-      name: 'node-application',
-      component: NodejsApplication,
-      meta: {
-        layout: 'default',
-        requiresAuth: true
-      }
-    },
-    {
-      path: '/admin',
-      name: 'admin',
-      component: Admin,
-      meta: {
-        layout: 'default',
-        requiresAuth: true,
-        requiresRole: ['admin']
-      },
-      children: [
-        {
-          path: 'users',
-          name: 'admin-users',
-          component: AdminUsers,
-          meta: {
-            layout: 'default'
-          }
-        },
-        {
-          path: 'users/:id',
-          name: 'admin-user-edit',
-          component: AdminUserEdit,
-          meta: {
-            layout: 'default'
-          }
-        }
-      ]
-    },
-    {
-      path: '*',
-      name: 'fourofour',
-      component: FourOFour
+
     }
   ]
 });
-```
 
-Eine Router-Hook überprüft clientseitig, ob dem Nutzer eine Komponente zugänglich ist. **Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert** um Unbefugten keine Informationen zu geben.
+export default router;
+```
+Über einen Pfad wird die jeweilige Komponente Verfügbar gemacht und kann zusätzliche Felder unter dem Punkt meta beinhalten. So kann man beispielsweise ein Feld `requiresAuth` hinzufügen um bei jedem Routenwechsel eine Router-Hook aufzurufen, die clientseitig überprüft, ob dem Nutzer eine Komponente zugänglich ist. **Dies bezieht sich nur auf den Client(UI), das Backend ist ebenfalls noch abgesichert** um Unbefugten keine Informationen zu geben.
 
 ```js
 // gets executed before each route change
@@ -207,7 +145,7 @@ export default {
   methods: {
     // check if user has a given role by string
     checkRole(role) {
-      return this.$store.state.user.roles.find(roleName => role === roleName);
+      return this.$store.state.user.roles.some(roleName => role === roleName);
     }
   }
 };
