@@ -7,8 +7,7 @@ Folgende Technologien wurden benötigt:
 - Dynamisches Backend als API Schnittstelle
 - Datenbank zur persistenten Speicherung von Daten
 - Reverse Proxy um Dienste unter einer Domain verfügbar und die Nutzercontainer erreichbar zu machen
-- Virtualisierung des Systems um dieses auf allen Hosts deployen zu können
-
+- Virtualisierung des Systems
 
 
 Resultierend besteht das Cloudhost System aus fünf Docker-Services und einem zusätzlichen externen Service (Gitlab), der vom System entkoppelt gehostet werden kann.  
