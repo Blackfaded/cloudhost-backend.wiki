@@ -92,14 +92,3 @@ VUE_APP_BACKEND_URL=https://staging.cloudhost.hsrw.eu/api
 # FRONTEND URL
 VUE_APP_DOMAIN=https://staging.cloudhost.hsrw.eu
 ```
-
-In Projekt [Docker](https://git.hsrw.eu/cloudhost/cloudhost-docker) liegt ebenfalls eine `.env` Datei, die beschrieben werden muss. Diese muss jedoch nicht kopiert werden und kann direkt beschrieben werden.
-
-### Beispiel Docker
-```bash
-## ENV FILE
-
-FRONTEND_URL=staging.cloudhost.hsrw.eu
-BACKEND_URL=staging.cloudhost.hsrw.eu/api
-PROTOKOL=https
-```
