@@ -21,7 +21,9 @@ Resultierend besteht das Cloudhost System aus fünf Docker-Services und einem zu
 
 ## Kommunikation der Services untereinander
 
-Die URLs der Nutzerapplikationen, sowie die des Cloudhosts selber werden von Traefik aufgelöst und an die jeweiligen Dienste weitergeleitet.  
+Die jeweiligen Adressen werden von Traefik aufgelöst und an die jeweiligen Dienste weitergeleitet.  
+Siehe [Traefik](architektur/traefik)
+
 Bei Aufruf von [https://cloudhost.hsrw.eu](https://cloudhost.hsrw.eu) liefert ein NGINX-Server das statische Frontend aus.  
 Das Frontend kann mit der dem Express-Server über [https://cloudhost.hsrw.eu/api](https://cloudhost.hsrw.eu/api) kommunizieren.  
 Das Backend kommuniziert mit dem [HSRW Gitlab-Server](https://git.hsrw.eu) um den Nutzer zu authentifizieren.   
@@ -31,10 +33,6 @@ Nutzercontainer werden von Traefik über die URL `https://cloudhost.hsrw.eu/user
 ![Service_Communication](uploads/ecbed610d4017890df3bea2d79a2b43f/Service_Communication.png)
 
 
-
-
-
-Siehe [Traefik](architektur/traefik)
 
 ## Gitlab
 
