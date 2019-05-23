@@ -44,6 +44,7 @@ Anschließend ist der Git-Dienst auf dem Server erreichbar und es müssen die Re
 ```bash
 cd ~
 mkdir cloudhost
+cd cloudhost
 git clone https://git.hsrw.eu/cloudhost/cloudhost-docker.git
 git clone https://git.hsrw.eu/cloudhost/cloudhost-backend.git
 git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
