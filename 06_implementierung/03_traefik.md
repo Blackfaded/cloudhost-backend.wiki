@@ -13,11 +13,18 @@ Traefik kann Docker-Container zur Laufzeit über [Docker-Labels](https://docs.do
 
 ### Cloudhost Backend
 ```yaml
-   - 'traefik.enable=true' # Der Container wird von Traefik erkannt und seine Labels werden verarbeitet
-   - 'traefik.backend=cloudhost-API' # Name des Services im Traefik UI
-   - 'traefik.docker.network=traefik' # Der Container wird zum Dockernetzwerk 'traefik' hinzugefügt um mit anderen Services in diesem Netzwerk zu kommunizieren
-   - 'traefik.frontend.rule=Host:cloudhost.hsrw.eu;PathPrefix:/api' # Öffentlich verfügbare Adresse des Containers. (Traefik macht diesen Container unter der URL 'cloudhost.hsrw.eu/api' verfügbar
-   - 'traefik.port=3000' # Interner Port des Containers. Traefik leitet die öffentliche Adresse auf diesen Port im Container weiter
+   # Der Container wird von Traefik erkannt und seine Labels werden verarbeitet
+   - 'traefik.enable=true' 
+   # Name des Services im Traefik UI
+   - 'traefik.backend=cloudhost-API'
+   # Der Container wird zum Dockernetzwerk 'traefik' hinzugefügt 
+   # um mit anderen Services in diesem Netzwerk zu kommunizieren
+   - 'traefik.docker.network=traefik'
+   # Öffentlich verfügbare Adresse des Containers.
+   # (Traefik macht diesen Container unter der URL 'cloudhost.hsrw.eu/api' verfügbar
+   - 'traefik.frontend.rule=Host:cloudhost.hsrw.eu;PathPrefix:/api' 
+   # Interner Port des Containers. Traefik leitet die öffentliche Adresse auf diesen Port im Container weiter
+   - 'traefik.port=3000'
 ```
 
 ### Mongo-Express-Container des Nutzers
