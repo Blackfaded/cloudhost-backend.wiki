@@ -11,9 +11,9 @@ Um das Cloudhost in Betrieb zu nehmen müssen folgende Tools auf dem Host instal
 ## Struktur
 
 Das Cloudhost-System ist in drei Docker-Stacks unterteilt
-* [Reverse Proxy (Traefik)](https://git.hsrw.eu/cloudhost/cloudhost-docker)
-* [Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend)
-* [Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend)
+* [Reverse Proxy (Traefik)](https://github.com/Blackfaded/cloudhost-docker)
+* [Backend](https://github.com/Blackfaded/cloudhost-backend)
+* [Frontend](https://github.com/Blackfaded/cloudhost-frontend)
 
 
 Zum Inbetriebnehmen des Cloudhosts müssen die Stacks separat gestartet werden.  
