@@ -3,7 +3,7 @@
     - [Zielsetzung](02_einleitung_02_zielsetzung)
 - [Abkürzungsverzeichnis](03_abkürzungsverzeichnis)
 - Konzept
-    - [Grundlegende Architekturentscheidungen](04_konzept_01_grundlegende-architekturentscheidungen)
+    - [Grundlegende Architekturentscheidungen](04_konzept_01_grundlegende_architekturentscheidungen)
     - [Datenmodell](04_konzept_02_datenmodell)
 - Host Umgebung
     - [Generelles](05_host-umgebungen_01_general)
@@ -19,5 +19,5 @@
     - [Authentifikation](06_implementierung_07_authentifikation)
     - [Logs](06_implementierung_08_logs)
     - [Portainer](06_implementierung_09_portainer)
-    - [Server_Startup](06_implementierung_10_server-startup)
+    - [Server_Startup](06_implementierung_10_server_startup)
 - [Dokumentation](07_dokumentation)
