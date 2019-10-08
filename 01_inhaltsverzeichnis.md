@@ -6,10 +6,10 @@
     - [Grundlegende Architekturentscheidungen](04_konzept_01_grundlegende_architekturentscheidungen)
     - [Datenmodell](04_konzept_02_datenmodell)
 - Host Umgebung
-    - [Generelles](05_host-umgebungen_01_general)
-    - [Development](05_host-umgebungen_02_development)
-    - [Staging](05_host-umgebungen_03_Staging)
-    - [Production](05_host-umgebungen_04_production)
+    - [Generelles](05_host_umgebungen_01_general)
+    - [Development](05_host_umgebungen_02_development)
+    - [Staging](05_host_umgebungen_03_Staging)
+    - [Production](05_host_umgebungen_04_production)
 - Implementierung
     - [Docker](06_implementierung_02_docker)
     - [Traefik](06_implementierung_03_traefik)
