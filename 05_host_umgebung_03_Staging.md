@@ -45,14 +45,14 @@ Anschließend ist der Git-Dienst auf dem Server erreichbar und es müssen die Re
 cd ~
 mkdir cloudhost
 cd cloudhost
-git clone https://git.hsrw.eu/cloudhost/cloudhost-docker.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-backend.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
+git clone https://github.com/Blackfaded/cloudhost-docker.git
+git clone https://github.com/Blackfaded/cloudhost-backend.git
+git clone https://github.com/Blackfaded/cloudhost-frontend.git
 ```
 
 
 ## Umgebungsvariablen
-In den Projekten [Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) und [Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) muss jeweils eine `.env.staging` Datei angelegt werden. Es liegt bereits eine `.env.example` Datei in den Verzeichnissen, die mit `cp .env.example .env.staging` kopiert werden kann.  
+In den Projekten [Frontend](https://github.com/Blackfaded/cloudhost-frontend) und [Backend](https://github.com/Blackfaded/cloudhost-backend) muss jeweils eine `.env.staging` Datei angelegt werden. Es liegt bereits eine `.env.example` Datei in den Verzeichnissen, die mit `cp .env.example .env.staging` kopiert werden kann.  
 Anschließend müssen die jeweiligen Variablen befüllt werden.
 
 ### Beispiel Backend
