@@ -3,7 +3,7 @@
     - [Zielsetzung](02_einleitung-02_zielsetzung)
 - [Abkürzungsverzeichnis](03_abkürzungsverzeichnis)
 - Konzept
-    - [Grundlegende-Architekturentscheidungen](04_konzept-01_grundlegende architekturentscheidungen)
+    - [GrundlegendeArchitekturentscheidungen](04_konzept-01_grundlegende architekturentscheidungen)
     - [Datenmodell](04_konzept-02_datenmodell)
 - Host Umgebung
     - [Generelles](05_host-umgebungen-01_general)
