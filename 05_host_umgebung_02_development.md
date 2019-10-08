@@ -4,14 +4,14 @@
 Zunächst müssen die Repositories gepullt werden.
 ```bash
 mkdir cloudhost
-git clone https://git.hsrw.eu/cloudhost/cloudhost-docker.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-backend.git
-git clone https://git.hsrw.eu/cloudhost/cloudhost-frontend.git
+git clone https://github.com/Blackfaded/cloudhost-docker.git
+git clone https://github.com/Blackfaded/cloudhost-backend.git
+git clone https://github.com/Blackfaded/cloudhost-frontend.git
 ```
 
 ## Umgebungsvariablen
 
-In den [Cloudhost Backend](https://git.hsrw.eu/cloudhost/cloudhost-backend) und [Cloudhost Frontend](https://git.hsrw.eu/cloudhost/cloudhost-frontend) Projekten liegt jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
+In den [Cloudhost Backend](https://github.com/Blackfaded/cloudhost-backend) und [Cloudhost Frontend](https://github.com/Blackfaded/cloudhost-frontend) Projekten liegt jeweils eine `.env.example` Datei, die als Template für ein `.env.development` File dient.  
 Im root Verzeichnis muss eine `.env.development` Datei erstellt werden und der Inhalt der `.env.example` Datei in diese Datei kopiert werden. Hier werden alle benötigten Umgebungsvariablen festgelegt.
 
 ### Beispiel Backend
