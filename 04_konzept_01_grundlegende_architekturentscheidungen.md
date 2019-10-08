@@ -12,10 +12,10 @@ Folgende Technologien wurden benötigt:
 
 Resultierend besteht das Cloudhost System aus fünf Docker-Services und einem zusätzlichen externen Service (Gitlab), der vom System entkoppelt gehostet werden kann.  
 
-* [NGINX (liefert statisches Frontend aus)](05_implementierung_06_frontend)
-* [Express Server (API)](05_implementierung_07_express)
-* [MySQL Datenbank](05_implementierung_05_datenbank)
-* [Traefik (reverse Proxy)](05_implementierung_04_traefik)
+* [NGINX (liefert statisches Frontend aus)](05_implementierung_05_frontend)
+* [Express Server (API)](05_implementierung_06_express)
+* [MySQL Datenbank](05_implementierung_04_datenbank)
+* [Traefik (reverse Proxy)](05_implementierung_03_traefik)
 * [Portainer (Dient der Verwaltung von Docker-Containern)](06_implementierung_09_portainer)
 
 ## Kommunikation der Services untereinander
